@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dmouc8tluvv7b"]
+
+[ext_resource type="Texture2D" uid="uid://4lut7gnf50th" path="res://assets/cards/enemy/m2a.png" id="1_jgxc0"]
+[ext_resource type="Texture2D" uid="uid://bbmhf64tqiguh" path="res://assets/cards/enemy/cq.png" id="1_twqjo"]
+[ext_resource type="Script" uid="uid://6dbkq3w1x6lr" path="res://domain/combat/resolvers/attack_ranged_or_move_resolver.gd" id="2_twqjo"]
+[ext_resource type="Script" uid="uid://ct5l2wrp8n8os" path="res://domain/data/enemy_data.gd" id="3_ymntb"]
+
+[resource]
+script = ExtResource("3_ymntb")
+enemy_key = "长矛"
+display_name = "长矛"
+desc = "向四周发起远程攻击"
+resolver_script = ExtResource("2_twqjo")
+card_art = ExtResource("1_twqjo")
+card_art_revealed = ExtResource("1_jgxc0")
+n = 6
+e = 6
+s = 3
+w = 3
+

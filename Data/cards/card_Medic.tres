@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://eflwu57wg7p0" path="res://domain/data/card_data.gd" id="1_xw4vl"]
+[ext_resource type="Script" path="res://domain/combat/effects/unit/heal_adjacent_effect.gd" id="2_heal_adjacent_effect"]
+[resource]
+script = ExtResource("1_xw4vl")
+card_key = "medic"
+index = 104
+display_name = "怜悯"
+card_kind = "unit"
+cast_type = "placement"
+effect_script = ExtResource("2_heal_adjacent_effect")
+reveal_trigger_id = "input"
+price = 1
+slot_cost = 3
+consume_on_use = false
+upgrade_tier = 0
+n = 4
+e = 4
+s = 4
+w = 4
+desc = "揭示时，为相邻友方棋子恢复3点生命值。"
+
+
+

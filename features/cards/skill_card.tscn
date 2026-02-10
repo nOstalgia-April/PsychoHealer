@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bdq3c1ep85wt6" path="res://features/cards/card.tscn" id="1_card"]
+[ext_resource type="Script" uid="uid://dna7pqdqddpm0" path="res://features/cards/skill_card.gd" id="2_script"]
+
+[node name="SkillCard" instance=ExtResource("1_card")]
+script = ExtResource("2_script")

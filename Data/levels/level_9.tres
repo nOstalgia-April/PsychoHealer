@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://cv334njx28kj7"]
+
+[ext_resource type="Script" uid="uid://cxqsplq1m2jp3" path="res://domain/run/enemy_spawn_data.gd" id="1_1mhmr"]
+[ext_resource type="Texture2D" uid="uid://dalvw2a10h5tk" path="res://assets/Portraits/lhdr.png" id="2_1mhmr"]
+[ext_resource type="Script" uid="uid://dojagwpcaplen" path="res://domain/run/level_data.gd" id="3_52cuj"]
+
+[sub_resource type="Resource" id="Resource_thrqp"]
+script = ExtResource("1_1mhmr")
+enemy_key = "蜘蛛卵_小怪"
+n = 4
+e = 3
+s = 4
+w = 3
+metadata/_custom_type_script = "uid://cxqsplq1m2jp3"
+
+[sub_resource type="Resource" id="Resource_cvxjk"]
+script = ExtResource("1_1mhmr")
+enemy_key = "Self"
+pos = Vector2i(1, 1)
+n = 1
+e = 2
+s = 3
+w = 4
+metadata/_custom_type_script = "uid://cxqsplq1m2jp3"
+
+[sub_resource type="Resource" id="Resource_2krys"]
+script = ExtResource("1_1mhmr")
+enemy_key = "小怪"
+pos = Vector2i(0, 2)
+n = 5
+e = 3
+s = 4
+w = 2
+metadata/_custom_type_script = "uid://cxqsplq1m2jp3"
+
+[sub_resource type="Resource" id="Resource_umcu0"]
+script = ExtResource("1_1mhmr")
+enemy_key = "石头"
+pos = Vector2i(0, 1)
+e = 3
+w = 3
+metadata/_custom_type_script = "uid://cxqsplq1m2jp3"
+
+[resource]
+script = ExtResource("3_52cuj")
+level_name = "第9关"
+level_index = 9
+enemy_spawns = Array[ExtResource("1_1mhmr")]([SubResource("Resource_thrqp"), SubResource("Resource_cvxjk"), SubResource("Resource_2krys"), SubResource("Resource_umcu0")])
+initial_hand_cards = Array[String](["Lovely", "Jealous", "Angry", "Happy", "Scared", "Sad"])
+portrait = ExtResource("2_1mhmr")

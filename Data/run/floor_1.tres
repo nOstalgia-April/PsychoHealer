@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="RunFloorData" format=3]
+
+[ext_resource type="Script" path="res://domain/run/run_floor_data.gd" id="1"]
+[ext_resource type="Script" path="res://domain/run/run_node_data.gd" id="2"]
+[ext_resource type="Resource" path="res://Data/run/rooms/room_fixed_00_22.tres" id="3"]
+
+[sub_resource type="Resource" id="Node_1"]
+script = ExtResource("2")
+node_id = "n1"
+node_type = "battle"
+next_node_ids = Array[String](["n2"])
+battle_room = ExtResource("3")
+
+[sub_resource type="Resource" id="Node_2"]
+script = ExtResource("2")
+node_id = "n2"
+node_type = "battle"
+next_node_ids = Array[String](["n3"])
+battle_room = ExtResource("3")
+
+[sub_resource type="Resource" id="Node_3"]
+script = ExtResource("2")
+node_id = "n3"
+node_type = "campfire"
+next_node_ids = Array[String](["n4"])
+
+[sub_resource type="Resource" id="Node_4"]
+script = ExtResource("2")
+node_id = "n4"
+node_type = "elite"
+next_node_ids = Array[String](["n5"])
+battle_room = ExtResource("3")
+
+[sub_resource type="Resource" id="Node_5"]
+script = ExtResource("2")
+node_id = "n5"
+node_type = "battle"
+next_node_ids = Array[String](["n6"])
+battle_room = ExtResource("3")
+
+[sub_resource type="Resource" id="Node_6"]
+script = ExtResource("2")
+node_id = "n6"
+node_type = "boss"
+next_node_ids = Array[String]([])
+battle_room = ExtResource("3")
+
+[resource]
+script = ExtResource("1")
+floor_index = 1
+nodes = Array[Resource]([SubResource("Node_1"), SubResource("Node_2"), SubResource("Node_3"), SubResource("Node_4"), SubResource("Node_5"), SubResource("Node_6")])

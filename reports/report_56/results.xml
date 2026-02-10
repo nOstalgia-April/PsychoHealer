@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites id="2026-02-08" name="report_56" tests="9" failures="0" skipped="0" flaky="0" time="0.000">
+	<testsuite id="0" name="reward_panel_ui_test" package="tests" timestamp="2026-02-08T04:55:10" hostname="localhost" tests="2" failures="0" errors="0" skipped="0" flaky="0" time="0.183">
+		<testcase name="test_open_starts_from_base_scale_and_prompt_text" classname="reward_panel_ui_test" time="0.072">
+		</testcase>
+		<testcase name="test_hover_updates_scale_and_slot_text" classname="reward_panel_ui_test" time="0.064">
+		</testcase>
+	</testsuite>
+	<testsuite id="1" name="run_map_reward_shell_test" package="tests" timestamp="2026-02-08T04:55:10" hostname="localhost" tests="2" failures="0" errors="0" skipped="0" flaky="0" time="0.185">
+		<testcase name="test_reward_select_adds_card_and_advances" classname="run_map_reward_shell_test" time="0.080">
+		</testcase>
+		<testcase name="test_reward_skip_advances_without_changing_build" classname="run_map_reward_shell_test" time="0.050">
+		</testcase>
+	</testsuite>
+	<testsuite id="2" name="pile_viewer_card_ui_test" package="tests" timestamp="2026-02-08T04:55:10" hostname="localhost" tests="5" failures="0" errors="0" skipped="0" flaky="0" time="1.868">
+		<testcase name="test_card_uses_default_art_when_no_art_is_assigned" classname="pile_viewer_card_ui_test" time="0.334">
+		</testcase>
+		<testcase name="test_skill_card_description_stays_visible_without_hover" classname="pile_viewer_card_ui_test" time="0.370">
+		</testcase>
+		<testcase name="test_set_hover_visuals_accepts_optional_scale_override" classname="pile_viewer_card_ui_test" time="0.290">
+		</testcase>
+		<testcase name="test_pile_preview_hover_scales_card_and_toggles_unit_description" classname="pile_viewer_card_ui_test" time="0.386">
+		</testcase>
+		<testcase name="test_pile_preview_skill_card_keeps_description_visible_on_mouse_exit" classname="pile_viewer_card_ui_test" time="0.322">
+		</testcase>
+	</testsuite>
+</testsuites>

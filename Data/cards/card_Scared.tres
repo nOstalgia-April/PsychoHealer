@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cnmoo5h2u65g1"]
+
+[ext_resource type="Texture2D" uid="uid://ctys6eug22m4g" path="res://assets/cards/players/3b1.png" id="1_d5ibn"]
+[ext_resource type="Script" uid="uid://eflwu57wg7p0" path="res://domain/data/card_data.gd" id="1_xw4vl"]
+[ext_resource type="Texture2D" uid="uid://1rqou6toi2sb" path="res://assets/cards/players/3a1.png" id="2_gq2dk"]
+[ext_resource type="Script" path="res://domain/combat/effects/unit/knockback_effect.gd" id="3_knockback_effect"]
+[resource]
+script = ExtResource("1_xw4vl")
+card_key = "knockback_bro"
+index = 101
+display_name = "击退哥"
+card_kind = "unit"
+cast_type = "placement"
+effect_script = ExtResource("3_knockback_effect")
+reveal_trigger_id = "input"
+price = 1
+slot_cost = 3
+consume_on_use = false
+upgrade_tier = 0
+n = 6
+e = 6
+s = 6
+w = 6
+desc = "攻击时会击退目标。若击退路径被棋子阻挡，则会沿击退方向触发一次连锁攻击。"
+card_art = ExtResource("1_d5ibn")
+card_art_revealed = ExtResource("2_gq2dk")
+
+
+

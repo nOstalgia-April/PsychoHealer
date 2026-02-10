@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dop58s5c6nicg"]
+
+[ext_resource type="PackedScene" uid="uid://nedwk80y63vm" path="res://features/battle/hand/hand_view.tscn" id="1_hand"]
+[ext_resource type="Script" uid="uid://3mpwdgk6ro6e" path="res://features/battle/hand/hand_demo.gd" id="2_script"]
+
+[node name="HandDemo" type="Control" unique_id=1680075247]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_script")
+
+[node name="HandView" parent="." unique_id=1172822518 instance=ExtResource("1_hand")]
+layout_mode = 0
+offset_left = 438.0
+offset_top = 606.0
+offset_right = 1638.0
+offset_bottom = 1182.0
+size_flags_vertical = 3
+hand_width = 600.0
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=565982489]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 177.0
+offset_top = 12.0
+offset_right = 139.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AddCardButton" type="Button" parent="VBox" unique_id=448567849]
+custom_minimum_size = Vector2(140, 40)
+layout_mode = 2
+text = "+ Card"

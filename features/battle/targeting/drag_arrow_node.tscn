@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://features/battle/targeting/drag_arrow_node.gd" id="1_dragn"]
+
+[node name="DragArrowNode" type="PathFollow2D"]
+loop = false
+rotates = true
+script = ExtResource("1_dragn")
+
+[node name="BoneSprite" type="Sprite2D" parent="."]

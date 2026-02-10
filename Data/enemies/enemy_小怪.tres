@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://bgodyml4oj3gt"]
+
+[ext_resource type="Texture2D" uid="uid://4lut7gnf50th" path="res://assets/cards/enemy/m2a.png" id="1_rpqbd"]
+[ext_resource type="Script" uid="uid://buroj5wequ5ns" path="res://domain/combat/resolvers/attack_or_move_resolver.gd" id="2_hsrln"]
+[ext_resource type="Script" uid="uid://ct5l2wrp8n8os" path="res://domain/data/enemy_data.gd" id="3_fki2u"]
+
+[resource]
+script = ExtResource("3_fki2u")
+enemy_key = "小怪"
+display_name = "社畜"
+desc = "另一个社畜，看起来更劳累一点"
+resolver_script = ExtResource("2_hsrln")
+card_art = ExtResource("1_rpqbd")
+card_art_revealed = ExtResource("1_rpqbd")
+n = 5
+e = 5
+s = 4
+w = 3
+

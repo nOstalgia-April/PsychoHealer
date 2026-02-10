@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bv5h3cwm21ok7"]
+
+[ext_resource type="PackedScene" uid="uid://c4h4f4yy2i4s5" path="res://features/battle/board/cell/cell.tscn" id="1_cell"]
+[ext_resource type="Script" uid="uid://dlcdgo7i30f4y" path="res://features/battle/board/board.gd" id="1_re371"]
+[ext_resource type="Texture2D" uid="uid://cjb6sq61urrbw" path="res://assets/Board/棋盘.png" id="2_1rvxx"]
+
+[node name="Board" type="Control" unique_id=1133862191]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_re371")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1789889466]
+visible = false
+layout_mode = 0
+offset_left = -152.0
+offset_top = -47.0
+offset_right = 675.0
+offset_bottom = 737.0
+texture = ExtResource("2_1rvxx")
+expand_mode = 1
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1142765234]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -304.0
+offset_top = -304.0
+offset_right = 304.0
+offset_bottom = 304.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3
+
+[node name="Cell00" parent="GridContainer" unique_id=1610105831 instance=ExtResource("1_cell")]
+layout_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Cell01" parent="GridContainer" unique_id=1294838380 instance=ExtResource("1_cell")]
+layout_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Cell02" parent="GridContainer" unique_id=1441882771 instance=ExtResource("1_cell")]
+layout_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Cell10" parent="GridContainer" unique_id=1133657646 instance=ExtResource("1_cell")]
+layout_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Cell11" parent="GridContainer" unique_id=1578018743 instance=ExtResource("1_cell")]
+layout_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Cell12" parent="GridContainer" unique_id=105087745 instance=ExtResource("1_cell")]
+layout_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Cell20" parent="GridContainer" unique_id=710458070 instance=ExtResource("1_cell")]
+layout_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Cell21" parent="GridContainer" unique_id=1880558082 instance=ExtResource("1_cell")]
+layout_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Cell22" parent="GridContainer" unique_id=1958790764 instance=ExtResource("1_cell")]
+layout_mode = 2
+metadata/_edit_lock_ = true

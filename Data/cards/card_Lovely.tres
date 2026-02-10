@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bgwmtxxxxol7u"]
+
+[ext_resource type="Texture2D" uid="uid://bdle2c0fk8pyg" path="res://assets/cards/players/1b1.png" id="1_xfj7m"]
+[ext_resource type="Script" uid="uid://eflwu57wg7p0" path="res://domain/data/card_data.gd" id="1_xw4vl"]
+[ext_resource type="Texture2D" uid="uid://bvs8garof8obh" path="res://assets/cards/players/1a1.png" id="2_s01h6"]
+[ext_resource type="Script" path="res://domain/combat/effects/unit/heal_adjacent_effect.gd" id="3_heal_adjacent_effect"]
+[resource]
+script = ExtResource("1_xw4vl")
+card_key = "Lovely"
+index = 5
+display_name = "可爱"
+price = 2
+slot_cost = 3
+n = 3
+e = 3
+s = 4
+w = 4
+desc = "翻牌：治疗相邻棋子（包括敌人）"
+card_art = ExtResource("1_xfj7m")
+card_art_revealed = ExtResource("2_s01h6")
+
+
+cast_type = "placement"
+effect_script = ExtResource("3_heal_adjacent_effect")
+reveal_trigger_id = "input"
+

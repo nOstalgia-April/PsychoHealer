@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://eflwu57wg7p0" path="res://domain/data/card_data.gd" id="1_xw4vl"]
+[resource]
+script = ExtResource("1_xw4vl")
+card_key = "brute"
+index = 103
+display_name = "傻大个"
+card_kind = "unit"
+cast_type = "placement"
+reveal_trigger_id = "input"
+price = 1
+slot_cost = 6
+consume_on_use = false
+upgrade_tier = 0
+n = 4
+e = 4
+s = 4
+w = 4
+desc = "高面板的基础棋子，没有额外技能。适合正面压制与站场。"
+
+
+

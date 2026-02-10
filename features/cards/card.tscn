@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://bdq3c1ep85wt6"]
+
+[ext_resource type="Script" uid="uid://crj7ksflybw3w" path="res://features/cards/card.gd" id="1_rjlel"]
+[ext_resource type="Texture2D" uid="uid://slo4838hn52k" path="res://assets/cards/players/4b1.png" id="2_cdgem"]
+[ext_resource type="PackedScene" uid="uid://sq6x1a4b2hoo" path="res://features/cards/direction_value.tscn" id="2_dir"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q7smc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_idxad"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cdgem"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3ny1a"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7iywi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j1004"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7qkx3"]
+
+[node name="Control" type="Control" unique_id=1569535855]
+custom_minimum_size = Vector2(210, 270)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_rjlel")
+
+[node name="Control" type="Panel" parent="." unique_id=871114573]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_q7smc")
+metadata/_edit_use_anchors_ = true
+
+[node name="itemImg" type="TextureRect" parent="Control" unique_id=718050374]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 7.0
+offset_right = -6.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_cdgem")
+expand_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="name" type="Label" parent="Control" unique_id=548876384]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.035
+anchor_top = 0.5
+anchor_right = 1.027
+anchor_bottom = 0.5
+offset_left = 49.35
+offset_top = -92.0
+offset_right = -45.54596
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Your Cards"
+horizontal_alignment = 1
+
+[node name="DescPanel" type="Panel" parent="." unique_id=364522295]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -193.0
+offset_right = -28.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_idxad")
+
+[node name="DescLabel" type="Label" parent="DescPanel" unique_id=969980227]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.21568628, 0.16470589, 0.09019608, 1)
+theme_override_font_sizes/font_size = 18
+text = "描述文本占位..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+metadata/_edit_lock_ = true
+
+[node name="DirNums" type="Control" parent="." unique_id=733352714]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="N" parent="DirNums" unique_id=1573343413 instance=ExtResource("2_dir")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.0
+offset_top = 160.0
+offset_right = 30.0
+offset_bottom = 214.0
+grow_horizontal = 2
+
+[node name="E" parent="DirNums" unique_id=2019999286 instance=ExtResource("2_dir")]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = 63.0
+offset_right = -44.0
+offset_bottom = 99.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="S" parent="DirNums" unique_id=1371534971 instance=ExtResource("2_dir")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -58.0
+offset_right = 30.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="W" parent="DirNums" unique_id=26409756 instance=ExtResource("2_dir")]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 53.0
+offset_top = 64.0
+offset_right = 89.0
+offset_bottom = 100.0
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=1192335378]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cdgem")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3ny1a")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7iywi")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_j1004")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7qkx3")
+metadata/_edit_lock_ = true
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]

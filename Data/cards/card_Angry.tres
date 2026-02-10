@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dw67ykd6skvun"]
+
+[ext_resource type="Texture2D" uid="uid://g0t0denee8os" path="res://assets/cards/players/7b1.png" id="1_h3urc"]
+[ext_resource type="Script" uid="uid://eflwu57wg7p0" path="res://domain/data/card_data.gd" id="1_xw4vl"]
+[ext_resource type="Texture2D" uid="uid://diknhhq7bkg5k" path="res://assets/cards/players/7a1.png" id="2_c5w80"]
+[ext_resource type="Script" path="res://domain/combat/effects/unit/charge_effect.gd" id="3_charge_effect"]
+[resource]
+script = ExtResource("1_xw4vl")
+card_key = "charge"
+index = 100
+display_name = "愤怒"
+card_kind = "unit"
+cast_type = "placement"
+effect_script = ExtResource("3_charge_effect")
+reveal_trigger_id = "on_place"
+price = 1
+slot_cost = 5
+consume_on_use = false
+upgrade_tier = 0
+n = 7
+e = 7
+s = 2
+w = 2
+desc = "放置时触发揭示。揭示时，进行一次冲锋。"
+card_art = ExtResource("1_h3urc")
+card_art_revealed = ExtResource("2_c5w80")
+
+
+

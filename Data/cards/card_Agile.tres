@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://eflwu57wg7p0" path="res://domain/data/card_data.gd" id="1_xw4vl"]
+[ext_resource type="Script" path="res://domain/combat/effects/unit/agile_effect.gd" id="2_agile_effect"]
+[resource]
+script = ExtResource("1_xw4vl")
+card_key = "agile"
+index = 102
+display_name = "欢欣"
+card_kind = "unit"
+cast_type = "placement"
+effect_script = ExtResource("2_agile_effect")
+reveal_trigger_id = "input"
+price = 1
+slot_cost = 4
+consume_on_use = false
+upgrade_tier = 0
+n = 4
+e = 4
+s = 4
+w = 4
+desc = "回合开始和揭示时，获得1点敏捷。"
+
+
+

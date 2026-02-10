@@ -1,0 +1,55 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Psycho Healer"
+run/main_scene="uid://dvs0frxfwv77n"
+config/features=PackedStringArray("4.6", "Forward Plus")
+config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://g5vvumunei08"
+buses/default_layout="res://default_bus_layout.tres"
+
+[autoload]
+
+BattleEventBus="*res://core/autoload/battle_event_bus.gd"
+RunManager="*res://domain/run/run_manager.gd"
+DeckManager="*res://domain/deck/deck_manager.gd"
+SoundManager="*res://core/autoload/sound_manager/sound_manager.tscn"
+SceneManager="*res://core/autoload/scene_manager.gd"
+Transition="*res://core/autoload/transition/transition.tscn"
+GameState="*res://core/autoload/game_state.gd"
+Cursor="*res://core/autoload/cursor/cursor.tscn"
+SaveManager="*uid://c773oa5gpeauo"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg", "res://addons/godot_mcp/plugin.cfg")
+
+[gui]
+
+theme/custom="res://default_theme.tres"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"

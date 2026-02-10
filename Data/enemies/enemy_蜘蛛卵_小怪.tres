@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://b22e5cql6draf"]
+
+[ext_resource type="Texture2D" uid="uid://xmgpv0ngjd2l" path="res://assets/cards/enemy/zzl.png" id="1_4l1ba"]
+[ext_resource type="Texture2D" uid="uid://4lut7gnf50th" path="res://assets/cards/enemy/m2a.png" id="2_6ibuh"]
+[ext_resource type="Resource" uid="uid://bgodyml4oj3gt" path="res://Data/enemies/enemy_小怪.tres" id="3_4l1ba"]
+[ext_resource type="Script" uid="uid://ct5l2wrp8n8os" path="res://domain/data/enemy_data.gd" id="4_o8msk"]
+[ext_resource type="Script" path="res://domain/combat/effects/unit/transform_effect.gd" id="reveal_effect_script"]
+
+[resource]
+script = ExtResource("4_o8msk")
+enemy_key = "蜘蛛卵_小怪"
+display_name = "蜘蛛卵"
+desc = "无法攻击
+
+看起来会孵化出什么的样子......"
+reveal_effect_script = ExtResource("reveal_effect_script")
+reveal_trigger_id = "death"
+card_art = ExtResource("1_4l1ba")
+card_art_revealed = ExtResource("2_6ibuh")
+death_transform = ExtResource("3_4l1ba")
+

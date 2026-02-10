@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://c578cu2lsrbg8"]
+
+[ext_resource type="Script" uid="uid://cgdoeqxxds05q" path="res://features/run_map/run_map.gd" id="1"]
+[ext_resource type="PackedScene" path="res://features/deck_viewer/deck_review_hud.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://features/reward/reward_panel.tscn" id="3"]
+
+[node name="RunMap" type="Control" unique_id=1605901579]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1699013906]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 24.0
+offset_right = 600.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 36
+text = "Route Map"
+
+[node name="BackButton" type="Button" parent="." unique_id=1428755621]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 24.0
+offset_right = -40.0
+offset_bottom = 84.0
+grow_horizontal = 0
+text = "Back"
+
+[node name="DeckReviewHud" parent="." unique_id=481988501 instance=ExtResource("2")]
+right_reserved_px = 260.0
+
+[node name="RewardPanel" parent="." unique_id=1196715656 instance=ExtResource("3")]
+
+[node name="NodeList" type="VBoxContainer" parent="." unique_id=2011961465]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.14
+anchor_right = 0.92
+anchor_bottom = 0.7
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="CampfireShell" type="Panel" parent="." unique_id=250803971]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -215.0
+offset_right = 360.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CampfireTitle" type="Label" parent="CampfireShell" unique_id=1742288152]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 680.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 32
+text = "Campfire Shell (M1)"
+
+[node name="CampfireHint" type="Label" parent="CampfireShell" unique_id=2115167610]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 120.0
+offset_right = 680.0
+offset_bottom = 220.0
+text = "Campfire shell"
+autowrap_mode = 3
+
+[node name="UpgradeButton" type="Button" parent="CampfireShell" unique_id=1351112877]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 280.0
+offset_right = 300.0
+offset_bottom = 340.0
+text = "Upgrade"
+
+[node name="RemoveButton" type="Button" parent="CampfireShell" unique_id=628421271]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 280.0
+offset_right = 520.0
+offset_bottom = 340.0
+text = "Remove"
+
+[node name="LeaveButton" type="Button" parent="CampfireShell" unique_id=963522286]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 280.0
+offset_right = 640.0
+offset_bottom = 340.0
+text = "Leave"
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="CampfireShell/UpgradeButton" to="." method="_on_campfire_upgrade_pressed"]
+[connection signal="pressed" from="CampfireShell/RemoveButton" to="." method="_on_campfire_remove_pressed"]
+[connection signal="pressed" from="CampfireShell/LeaveButton" to="." method="_on_campfire_leave_pressed"]

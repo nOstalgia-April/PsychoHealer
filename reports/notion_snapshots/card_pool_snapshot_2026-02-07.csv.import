@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b5xibtelk6udm"
+
+[deps]
+
+files=["res://reports/notion_snapshots/card_pool_snapshot_2026-02-07.name.translation", "res://reports/notion_snapshots/card_pool_snapshot_2026-02-07.type.translation", "res://reports/notion_snapshots/card_pool_snapshot_2026-02-07.level.translation", "res://reports/notion_snapshots/card_pool_snapshot_2026-02-07.slot.translation", "res://reports/notion_snapshots/card_pool_snapshot_2026-02-07.cost.translation", "res://reports/notion_snapshots/card_pool_snapshot_2026-02-07.url.translation"]
+
+source_file="res://reports/notion_snapshots/card_pool_snapshot_2026-02-07.csv"
+dest_files=["res://reports/notion_snapshots/card_pool_snapshot_2026-02-07.name.translation", "res://reports/notion_snapshots/card_pool_snapshot_2026-02-07.type.translation", "res://reports/notion_snapshots/card_pool_snapshot_2026-02-07.level.translation", "res://reports/notion_snapshots/card_pool_snapshot_2026-02-07.slot.translation", "res://reports/notion_snapshots/card_pool_snapshot_2026-02-07.cost.translation", "res://reports/notion_snapshots/card_pool_snapshot_2026-02-07.url.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

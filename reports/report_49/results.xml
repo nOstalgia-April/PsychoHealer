@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites id="2026-02-08" name="report_49" tests="23" failures="0" skipped="0" flaky="0" time="0.000">
+	<testsuite id="0" name="run_manager_test" package="tests" timestamp="2026-02-08T01:18:40" hostname="localhost" tests="3" failures="0" errors="0" skipped="0" flaky="0" time="0.175">
+		<testcase name="test_start_run_unlocks_first_node_only" classname="run_manager_test" time="0.051">
+		</testcase>
+		<testcase name="test_battle_node_requires_reward_shell_before_progress" classname="run_manager_test" time="0.021">
+		</testcase>
+		<testcase name="test_campfire_node_opens_shell_and_unlocks_next_on_leave" classname="run_manager_test" time="0.022">
+		</testcase>
+	</testsuite>
+	<testsuite id="1" name="deck_manager_test" package="tests" timestamp="2026-02-08T01:18:40" hostname="localhost" tests="6" failures="0" errors="0" skipped="0" flaky="0" time="0.288">
+		<testcase name="test_first_turn_guarantees_at_least_one_unit" classname="deck_manager_test" time="0.042">
+		</testcase>
+		<testcase name="test_end_turn_discards_all_hand_cards" classname="deck_manager_test" time="0.028">
+		</testcase>
+		<testcase name="test_playing_skill_moves_it_to_discard_pile" classname="deck_manager_test" time="0.012">
+		</testcase>
+		<testcase name="test_draw_pile_view_order_matches_next_draw_order" classname="deck_manager_test" time="0.012">
+		</testcase>
+		<testcase name="test_discard_pile_view_order_shows_latest_first" classname="deck_manager_test" time="0.022">
+		</testcase>
+		<testcase name="test_deck_state_signal_emits_for_core_actions" classname="deck_manager_test" time="0.020">
+		</testcase>
+	</testsuite>
+	<testsuite id="2" name="pile_viewer_card_ui_test" package="tests" timestamp="2026-02-08T01:18:40" hostname="localhost" tests="4" failures="0" errors="0" skipped="0" flaky="0" time="1.902">
+		<testcase name="test_card_uses_default_art_when_no_art_is_assigned" classname="pile_viewer_card_ui_test" time="0.380">
+		</testcase>
+		<testcase name="test_skill_card_description_stays_visible_without_hover" classname="pile_viewer_card_ui_test" time="0.399">
+		</testcase>
+		<testcase name="test_pile_preview_hover_scales_card_and_toggles_unit_description" classname="pile_viewer_card_ui_test" time="0.486">
+		</testcase>
+		<testcase name="test_pile_preview_skill_card_keeps_description_visible_on_mouse_exit" classname="pile_viewer_card_ui_test" time="0.509">
+		</testcase>
+	</testsuite>
+	<testsuite id="3" name="reward_card_offer_service_test" package="tests" timestamp="2026-02-08T01:18:42" hostname="localhost" tests="3" failures="0" errors="0" skipped="0" flaky="0" time="0.151">
+		<testcase name="test_build_offer_keys_returns_unique_cards" classname="reward_card_offer_service_test" time="0.041">
+		</testcase>
+		<testcase name="test_build_offer_keys_handles_small_or_empty_pool" classname="reward_card_offer_service_test" time="0.025">
+		</testcase>
+		<testcase name="test_build_offer_from_repo_returns_up_to_three_keys" classname="reward_card_offer_service_test" time="0.012">
+		</testcase>
+	</testsuite>
+	<testsuite id="4" name="deck_review_hud_test" package="tests" timestamp="2026-02-08T01:18:42" hostname="localhost" tests="3" failures="0" errors="0" skipped="0" flaky="0" time="0.202">
+		<testcase name="test_open_with_build_populates_grid" classname="deck_review_hud_test" time="0.057">
+		</testcase>
+		<testcase name="test_close_hud_hides_overlay" classname="deck_review_hud_test" time="0.041">
+		</testcase>
+		<testcase name="test_refresh_updates_button_count" classname="deck_review_hud_test" time="0.026">
+		</testcase>
+	</testsuite>
+	<testsuite id="5" name="run_map_reward_shell_test" package="tests" timestamp="2026-02-08T01:18:43" hostname="localhost" tests="2" failures="0" errors="0" skipped="0" flaky="0" time="0.181">
+		<testcase name="test_reward_select_adds_card_and_advances" classname="run_map_reward_shell_test" time="0.082">
+		</testcase>
+		<testcase name="test_reward_skip_advances_without_changing_build" classname="run_map_reward_shell_test" time="0.043">
+		</testcase>
+	</testsuite>
+	<testsuite id="6" name="reward_panel_ui_test" package="tests" timestamp="2026-02-08T01:18:43" hostname="localhost" tests="2" failures="0" errors="0" skipped="0" flaky="0" time="0.169">
+		<testcase name="test_open_starts_from_base_scale_and_prompt_text" classname="reward_panel_ui_test" time="0.051">
+		</testcase>
+		<testcase name="test_hover_updates_scale_and_slot_text" classname="reward_panel_ui_test" time="0.059">
+		</testcase>
+	</testsuite>
+</testsuites>

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://db8c5repd0tdv"]
+
+[ext_resource type="Script" uid="uid://cgb1men8rbd3d" path="res://features/battle/targeting/drag_arrow.gd" id="1_dragm"]
+[ext_resource type="Texture2D" uid="uid://cnpbjidysdb4v" path="res://assets/DragArrow/arrow.png" id="2_s2ftp"]
+[ext_resource type="Texture2D" uid="uid://gapyia62x78l" path="res://assets/DragArrow/bone.png" id="3_i23as"]
+
+[node name="DragArrow" type="CanvasLayer" unique_id=961260352]
+layer = 50
+script = ExtResource("1_dragm")
+arrow_texture = ExtResource("2_s2ftp")
+bone_texture = ExtResource("3_i23as")
+arrow_node_num = 14
+
+[node name="Path2D" type="Path2D" parent="." unique_id=485296211]

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://cmsvu1s2lhim2"]
+
+[ext_resource type="Script" uid="uid://cxqsplq1m2jp3" path="res://domain/run/enemy_spawn_data.gd" id="1_bid5g"]
+[ext_resource type="Texture2D" uid="uid://r0orma8t24o5" path="res://assets/Portraits/eeeeenemy3_spider.png" id="2_bid5g"]
+[ext_resource type="Script" uid="uid://dojagwpcaplen" path="res://domain/run/level_data.gd" id="3_i7hwt"]
+
+[sub_resource type="Resource" id="Resource_sq5ft"]
+script = ExtResource("1_bid5g")
+enemy_key = "蜘蛛卵_小怪"
+pos = Vector2i(1, 1)
+n = 1
+e = 1
+s = 1
+w = 1
+metadata/_custom_type_script = "uid://cxqsplq1m2jp3"
+
+[sub_resource type="Resource" id="Resource_thrqp"]
+script = ExtResource("1_bid5g")
+enemy_key = "长矛"
+pos = Vector2i(2, 0)
+n = 6
+e = 3
+s = 2
+w = 5
+metadata/_custom_type_script = "uid://cxqsplq1m2jp3"
+
+[sub_resource type="Resource" id="Resource_bid5g"]
+script = ExtResource("1_bid5g")
+enemy_key = "长矛"
+pos = Vector2i(0, 2)
+n = 9
+e = 9
+s = 5
+metadata/_custom_type_script = "uid://cxqsplq1m2jp3"
+
+[resource]
+script = ExtResource("3_i7hwt")
+level_name = "第5关"
+level_index = 5
+enemy_spawns = Array[ExtResource("1_bid5g")]([SubResource("Resource_sq5ft"), SubResource("Resource_thrqp"), SubResource("Resource_bid5g")])
+initial_hand_cards = Array[String](["Lovely", "Jealous", "Angry", "Happy"])
+portrait = ExtResource("2_bid5g")

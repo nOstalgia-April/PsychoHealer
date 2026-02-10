@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://b388d3edtonw5"]
+
+[ext_resource type="Script" uid="uid://bae8arrr8ojhi" path="res://features/battle/run_battle_controller.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bv5h3cwm21ok7" path="res://features/battle/board/board.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://nedwk80y63vm" path="res://features/battle/hand/hand_view.tscn" id="3"]
+[ext_resource type="AudioStream" uid="uid://dlhmwfp4amp2d" path="res://Music/BGM/Battle_Intro.ogg" id="4"]
+[ext_resource type="AudioStream" uid="uid://dxy4e5mt83l23" path="res://Music/BGM/Battle_Loop.ogg" id="5"]
+[ext_resource type="PackedScene" path="res://features/deck_viewer/deck_review_hud.tscn" id="6"]
+[ext_resource type="Script" uid="uid://cxrmr0j7edstx" path="res://domain/combat/turn_manager.gd" id="7_turn"]
+[ext_resource type="PackedScene" uid="uid://ctwxkqyg1cwjv" path="res://features/battle/hand/energy_hud.tscn" id="8_energy_hud"]
+[ext_resource type="PackedScene" uid="uid://cno353yuv2xjm" path="res://features/battle/hand/reveal_hud.tscn" id="9_reveal_hud"]
+[ext_resource type="PackedScene" path="res://features/battle/targeting/pending_target_selector.tscn" id="10_selector"]
+
+[node name="RunBattle" type="Control" unique_id=445797873]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+battle_bgm_intro = ExtResource("4")
+battle_bgm_loop = ExtResource("5")
+
+[node name="Board" parent="." unique_id=1913473524 instance=ExtResource("2")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.22
+anchor_top = 0.08
+anchor_right = 0.78
+anchor_bottom = 0.72
+turn_manager_path = NodePath("../TurnManager")
+
+[node name="TurnManager" type="Node" parent="." unique_name_in_owner=true]
+script = ExtResource("7_turn")
+
+[node name="EnergyHUD" parent="." instance=ExtResource("8_energy_hud")]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 96.0
+offset_right = 24.0
+offset_bottom = 96.0
+mouse_filter = 2
+
+[node name="RevealHUD" parent="." instance=ExtResource("9_reveal_hud")]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 130.0
+offset_right = 196.0
+offset_bottom = 130.0
+mouse_filter = 2
+
+[node name="InfoLabel" type="Label" parent="." unique_id=1271618572]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 600.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 30
+text = "Minimal Battle"
+
+[node name="EndTurnButton" type="Button" parent="." unique_id=47592933]
+z_index = 20
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.58
+anchor_right = 1.0
+anchor_bottom = 0.58
+offset_left = -260.0
+offset_top = -40.0
+offset_right = -40.0
+offset_bottom = 40.0
+grow_vertical = 2
+text = "End Turn"
+
+[node name="PileHud" type="HBoxContainer" parent="." unique_id=1840157894]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1776.0
+offset_top = -449.0
+offset_right = -1396.0
+offset_bottom = -369.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="DrawPileButton" type="Button" parent="PileHud" unique_id=1652520008]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Draw 0"
+
+[node name="DiscardPileButton" type="Button" parent="PileHud" unique_id=542444888]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Discard 0"
+
+[node name="DeckReviewHud" parent="." unique_id=1054496928 instance=ExtResource("6")]
+
+[node name="PendingTargetSelector" parent="." groups=["pending_target_selector"] unique_name_in_owner=true instance=ExtResource("10_selector")]
+
+[node name="HandView" parent="." unique_id=1688881331 instance=ExtResource("3")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.68
+anchor_right = 0.95
+anchor_bottom = 0.98
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+initial_card_count = 0
+hand_width = 4096.0
+
+[connection signal="pressed" from="EndTurnButton" to="." method="_on_end_turn_button_pressed"]
+[connection signal="pressed" from="PileHud/DrawPileButton" to="." method="_on_draw_pile_button_pressed"]
+[connection signal="pressed" from="PileHud/DiscardPileButton" to="." method="_on_discard_pile_button_pressed"]

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://ogkv2p4qa7ys"]
+
+[ext_resource type="Script" uid="uid://ct5l2wrp8n8os" path="res://domain/data/enemy_data.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://spfeauja8pql" path="res://domain/combat/resolvers/self_boss_resolver.gd" id="2_resolver"]
+[ext_resource type="Resource" uid="uid://b4v3shfgeswu6" path="res://Data/enemies/enemy_自己二阶段.tres" id="3_transform"]
+[ext_resource type="Texture2D" uid="uid://dalvw2a10h5tk" path="res://assets/Portraits/lhdr.png" id="4_7ioc3"]
+[ext_resource type="Texture2D" uid="uid://cty5kn6fysf4f" path="res://assets/cards/enemy/ysk1.png" id="4_art"]
+[ext_resource type="Texture2D" uid="uid://crrj8v2bfm5qa" path="res://assets/Portraits/lhdr2.png" id="5_6gv37"]
+[ext_resource type="Texture2D" uid="uid://b1vh1mi85ga4r" path="res://assets/cards/enemy/ysk2.png" id="5_art_flipped"]
+[ext_resource type="Script" path="res://domain/combat/effects/unit/transform_effect.gd" id="reveal_effect_script"]
+
+[sub_resource type="Resource" id="Resource_resolver"]
+script = ExtResource("2_resolver")
+
+[resource]
+script = ExtResource("1_script")
+enemy_key = "Self"
+display_name = "积怨的幻想"
+desc = "患者习惯作为倾听者，极端投入到他人的世界，逐渐对他人的命运产生极端的控制欲，狂暴形态为孤独的信天翁，承担他人业力的同时拒绝他人侵犯自己的领地
+
+场上每有一名其他棋子，则四维+1
+
+【Mask off?】
+-死亡后
+回合结束时转为行动两次"
+reveal_effect_script = ExtResource("reveal_effect_script")
+reveal_trigger_id = "death"
+resolver_script = SubResource("Resource_resolver")
+card_art = ExtResource("4_art")
+card_art_revealed = ExtResource("5_art_flipped")
+portrait = ExtResource("4_7ioc3")
+portrait_revealed = ExtResource("5_6gv37")
+death_transform = ExtResource("3_transform")
+n = 15
+e = 16
+s = 15
+w = 17
+
+

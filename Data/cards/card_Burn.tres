@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" uid="uid://eflwu57wg7p0" path="res://domain/data/card_data.gd" id="1_xw4vl"]
+[ext_resource type="Script" path="res://domain/combat/effects/skill/noop_effect.gd" id="2_noop_effect"]
+[resource]
+script = ExtResource("1_xw4vl")
+card_key = "burn"
+index = 206
+display_name = "燃烧"
+card_kind = "skill"
+cast_type = "release"
+effect_script = ExtResource("2_noop_effect")
+price = 1
+slot_cost = 3
+consume_on_use = false
+upgrade_tier = 0
+n = 0
+e = 0
+s = 0
+w = 0
+desc = "点燃目标格及十字相邻格，持续两个回合。处于火焰上的棋子在回合开始时受灼烧伤害。"
+
+

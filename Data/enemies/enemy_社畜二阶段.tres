@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dr3rn8bfgv1ta"]
+
+[ext_resource type="Script" uid="uid://ct5l2wrp8n8os" path="res://domain/data/enemy_data.gd" id="2_amriu"]
+[ext_resource type="Script" uid="uid://buroj5wequ5ns" path="res://domain/combat/resolvers/attack_or_move_resolver.gd" id="2_tqsbn"]
+[ext_resource type="Texture2D" uid="uid://dvid8nb1tbgm6" path="res://assets/Portraits/enemy2_defeat!.png" id="3_portrait"]
+
+[resource]
+script = ExtResource("2_amriu")
+enemy_key = "社畜二阶段"
+display_name = "社会人"
+desc = "想上班想得发疯了"
+resolver_script = ExtResource("2_tqsbn")
+portrait = ExtResource("3_portrait")
+n = 4
+s = 2
+w = 5
+

@@ -1,0 +1,26 @@
+﻿{
+  "snapshot_at": "2026-02-07",
+  "database_id": "300cd111422c80fd9bf3ff0121545791",
+  "data_source_id": "300cd111-422c-80f2-b95b-000b1425d27a",
+  "cards": [
+    {"id":"300cd111-422c-8025-8a13-e7886bac2a6a","name":"伪装","type":"技能卡","level":"","slot":1,"cost":1,"url":"https://www.notion.so/300cd111422c80258a13e7886bac2a6a","text":"隐藏一个友方棋子。"},
+    {"id":"300cd111-422c-80f5-8165-f471e4368636","name":"潮汐","type":"技能卡","level":"","slot":2,"cost":3,"url":"https://www.notion.so/300cd111422c80f58165f471e4368636","text":"从特定方向击退棋盘上的棋子"},
+    {"id":"300cd111-422c-80a5-9c51-ffe9e3d0da62","name":"炸弹","type":"技能卡","level":"","slot":2,"cost":1,"url":"https://www.notion.so/300cd111422c80a59c51ffe9e3d0da62","text":"放置一个炸弹单位，1111，每回合自损1点，然后破了会像樱桃炸弹一样爆炸。造成10点伤害"},
+    {"id":"300cd111-422c-80a5-aefc-c62383f2a543","name":"壁垒","type":"技能卡","level":"1级","slot":1,"cost":2,"url":"https://www.notion.so/300cd111422c80a5aefcc62383f2a543","text":"对友方棋子使用：提高其面向敌人方向的数字+3"},
+    {"id":"300cd111-422c-80f6-b7d2-c5719a86453e","name":"冲锋","type":"棋子","level":"1级","slot":5,"cost":1,"url":"https://www.notion.so/300cd111422c80f6b7d2c5719a86453e","text":"在放置的时候进行一次冲锋"},
+    {"id":"300cd111-422c-807c-aa16-f922f3ef5b1f","name":"部署","type":"技能卡","level":"","slot":1,"cost":1,"url":"https://www.notion.so/300cd111422c807caa16f922f3ef5b1f","text":"从场上回手一个友方棋子"},
+    {"id":"300cd111-422c-80a3-9dca-e4f8e9f22d9e","name":"奶妈","type":"棋子","level":"1级","slot":null,"cost":null,"url":"https://www.notion.so/300cd111422c80a39dcae4f8e9f22d9e","text":"在回合结束时，恢复相邻棋子+3生命值"},
+    {"id":"300cd111-422c-80cc-b9e3-d11adf558798","name":"击退哥","type":"棋子","level":"1级","slot":3,"cost":1,"url":"https://www.notion.so/300cd111422c80ccb9e3d11adf558798","text":"在攻击的时候会击退"},
+    {"id":"300cd111-422c-803a-89d0-ebbe3dcf3c92","name":"击退哥 3","type":"棋子","level":"3级","slot":3,"cost":1,"url":"https://www.notion.so/300cd111422c803a89d0ebbe3dcf3c92","text":"在攻击的时候会击退。并且击退可以触发多米诺骨牌攻击。受到伤害时也会被击退"},
+    {"id":"300cd111-422c-802d-a913-e22035336320","name":"击退哥 2","type":"棋子","level":"2级","slot":3,"cost":1,"url":"https://www.notion.so/300cd111422c802da913e22035336320","text":"在攻击的时候会击退。并且击退可以触发多米诺骨牌攻击"},
+    {"id":"300cd111-422c-80c8-994c-e3056244b599","name":"燃烧","type":"技能卡","level":"1级","slot":3,"cost":1,"url":"https://www.notion.so/300cd111422c80c8994ce3056244b599","text":"在下两个回合，点燃该格子以及其周围的格子（十字区域）。其上的棋子会在它们的回合开始时受到灼烧"},
+    {"id":"300cd111-422c-80aa-92f4-efa9ee3df97b","name":"冲锋2","type":"棋子","level":"2级","slot":5,"cost":1,"url":"https://www.notion.so/300cd111422c80aa92f4efa9ee3df97b","text":"在每回合第一次移动的时候进行一次冲锋"},
+    {"id":"300cd111-422c-80d9-a235-f47d13e96544","name":"冲锋3","type":"棋子","level":"3级","slot":5,"cost":1,"url":"https://www.notion.so/300cd111422c80d9a235f47d13e96544","text":"在每次移动的时候进行一次冲锋"},
+    {"id":"300cd111-422c-80a5-848b-c4c355db904e","name":"悔棋","type":"技能卡","level":"1级","slot":2,"cost":1,"url":"https://www.notion.so/300cd111422c80a5848bc4c355db904e","text":"退回上一步"},
+    {"id":"300cd111-422c-8081-9b49-f1c8217cb0d6","name":"敏捷","type":"棋子","level":"1级","slot":4,"cost":1,"url":"https://www.notion.so/300cd111422c80819b49f1c8217cb0d6","text":"每回合第一次行动不消耗行动点"},
+    {"id":"300cd111-422c-8062-893f-cc7f883226cd","name":"智慧","type":"技能卡","level":"1级","slot":2,"cost":2,"url":"https://www.notion.so/300cd111422c8062893fcc7f883226cd","text":"抽两张牌"},
+    {"id":"300cd111-422c-803e-a2cd-cbdd9ba6e96c","name":"敏捷 2","type":"棋子","level":"2级","slot":4,"cost":1,"url":"https://www.notion.so/300cd111422c803ea2cdcbdd9ba6e96c","text":"每回合前两次行动不消耗行动点"},
+    {"id":"300cd111-422c-8045-8d6a-f6b907fdf3bb","name":"敏捷 3","type":"棋子","level":"3级","slot":4,"cost":1,"url":"https://www.notion.so/300cd111422c80458d6af6b907fdf3bb","text":"每回合前三次行动不消耗行动点"},
+    {"id":"300cd111-422c-804e-ab25-e94e5131b8c2","name":"傻大个","type":"棋子","level":"1级","slot":6,"cost":1,"url":"https://www.notion.so/300cd111422c804eab25e94e5131b8c2","text":"四维比较高。然后后面升级更高。但本身没有特殊效果"}
+  ]
+}

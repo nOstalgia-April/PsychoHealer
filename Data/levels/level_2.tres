@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://hkdafs0kqr1g"]
+
+[ext_resource type="Script" uid="uid://cxqsplq1m2jp3" path="res://domain/run/enemy_spawn_data.gd" id="1_a2bph"]
+[ext_resource type="Script" uid="uid://dojagwpcaplen" path="res://domain/run/level_data.gd" id="1_kg3rt"]
+[ext_resource type="Texture2D" uid="uid://vp0s3crapkpk" path="res://assets/Portraits/enemy0_right_edit_1342495059434113.png" id="2_a2bph"]
+
+[sub_resource type="Resource" id="Resource_rock"]
+script = ExtResource("1_a2bph")
+enemy_key = "石头"
+metadata/_custom_type_script = "uid://cxqsplq1m2jp3"
+
+[sub_resource type="Resource" id="Resource_minion"]
+script = ExtResource("1_a2bph")
+enemy_key = "小怪"
+pos = Vector2i(1, 1)
+n = 15
+e = 8
+s = 9
+w = 8
+metadata/_custom_type_script = "uid://cxqsplq1m2jp3"
+
+[resource]
+script = ExtResource("1_kg3rt")
+level_name = "第2关"
+level_index = 2
+enemy_spawns = Array[ExtResource("1_a2bph")]([SubResource("Resource_rock"), SubResource("Resource_minion")])
+initial_hand_cards = Array[String](["Happy", "Angry"])
+portrait = ExtResource("2_a2bph")

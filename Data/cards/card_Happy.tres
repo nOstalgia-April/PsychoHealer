@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ihm3f7ekdj0l"]
+
+[ext_resource type="Texture2D" uid="uid://dg1alybmw275d" path="res://assets/cards/players/2b1.png" id="1_vpw1w"]
+[ext_resource type="Script" uid="uid://eflwu57wg7p0" path="res://domain/data/card_data.gd" id="1_xw4vl"]
+[ext_resource type="Texture2D" uid="uid://cpnsj4tdg7ih0" path="res://assets/cards/players/2a1.png" id="2_w7nti"]
+[ext_resource type="Script" path="res://domain/combat/effects/unit/heal_self_effect.gd" id="3_heal_self_effect"]
+[resource]
+script = ExtResource("1_xw4vl")
+card_key = "Happy"
+index = 1
+display_name = "高兴"
+card_kind = "unit"
+cast_type = "placement"
+effect_script = ExtResource("3_heal_self_effect")
+reveal_trigger_id = "input"
+price = 1
+slot_cost = 4
+consume_on_use = false
+upgrade_tier = 0
+n = 4
+e = 4
+s = 3
+w = 6
+desc = "翻牌：治疗自身四维至满额"
+card_art = ExtResource("1_vpw1w")
+card_art_revealed = ExtResource("2_w7nti")
+
+
+

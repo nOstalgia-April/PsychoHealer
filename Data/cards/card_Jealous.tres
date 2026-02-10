@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c01kqgsfqdqsf"]
+
+[ext_resource type="Texture2D" uid="uid://tshxnaddrvlr" path="res://assets/cards/players/5b1.png" id="1_kj0n5"]
+[ext_resource type="Script" uid="uid://eflwu57wg7p0" path="res://domain/data/card_data.gd" id="1_xw4vl"]
+[ext_resource type="Texture2D" uid="uid://bb7asb8qqbacq" path="res://assets/cards/players/5a1.png" id="2_l6h56"]
+[ext_resource type="Script" path="res://domain/combat/effects/unit/swap_effect.gd" id="3_swap_effect"]
+[resource]
+script = ExtResource("1_xw4vl")
+card_key = "swap"
+index = 105
+display_name = "嫉妒"
+card_kind = "unit"
+cast_type = "placement"
+effect_script = ExtResource("3_swap_effect")
+reveal_trigger_id = "input"
+price = 1
+slot_cost = 2
+consume_on_use = false
+upgrade_tier = 0
+n = 1
+e = 1
+s = 1
+w = 2
+desc = "翻牌后可选择一个目标棋子与自己换位。用于抢位或脱离危险位置。"
+card_art = ExtResource("1_kj0n5")
+card_art_revealed = ExtResource("2_l6h56")
+
+
+

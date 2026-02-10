@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cno353yuv2xjm"]
+
+[ext_resource type="Texture2D" uid="uid://b1v00kks5j08r" path="res://assets/UI/Flipper/技能牌使用点数标志-睁眼.png" id="1_q2og5"]
+[ext_resource type="Script" uid="uid://cv37b5w8m8nvk" path="res://features/battle/hand/reveal_label.gd" id="2_ca3ug"]
+[ext_resource type="Texture2D" uid="uid://cigf0g3owuwbj" path="res://assets/UI/Flipper/技能牌使用点数标志-闭眼.png" id="3_ca3ug"]
+
+[node name="RevealHUD" type="Control" unique_id=314267766]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1033392619]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_q2og5")
+script = ExtResource("2_ca3ug")
+CanUse = ExtResource("1_q2og5")
+CannotUse = ExtResource("3_ca3ug")

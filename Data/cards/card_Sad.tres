@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b4beukdkmek5x"]
+
+[ext_resource type="Texture2D" uid="uid://b1wtwfj5tw2d8" path="res://assets/cards/players/6b1.png" id="1_1vxly"]
+[ext_resource type="Script" uid="uid://eflwu57wg7p0" path="res://domain/data/card_data.gd" id="1_xw4vl"]
+[ext_resource type="Texture2D" uid="uid://de3g72j8sa18l" path="res://assets/cards/players/6a1.png" id="2_0y3im"]
+[ext_resource type="Script" path="res://domain/combat/effects/skill/noop_effect.gd" id="3_noop_effect"]
+[resource]
+script = ExtResource("1_xw4vl")
+card_key = "Sad"
+index = 2
+display_name = "难过"
+card_kind = "skill"
+cast_type = "release"
+effect_script = ExtResource("3_noop_effect")
+price = 1
+slot_cost = 2
+consume_on_use = false
+upgrade_tier = 0
+n = 6
+e = 3
+s = 5
+w = 7
+desc = "翻牌：自身数字顺时针旋转，邻格逆时针旋转"
+card_art = ExtResource("1_1vxly")
+card_art_revealed = ExtResource("2_0y3im")
+
+
