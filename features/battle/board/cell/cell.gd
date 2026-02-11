@@ -42,31 +42,40 @@ var state: CellState = CellState.AVAILABLE
 @onready var level_number_rect: TextureRect = $Root/LevelNumber
 var visited_by_player: bool = false
 
+
 func _ready() -> void:
 	add_to_group("cells")
 	_set_state_internal(state)
 	if input_button != null:
 		input_button.pressed.connect(_on_input_pressed)
 
+
 func set_state(new_state: CellState) -> void:
 	state = new_state
 	_set_state_internal(state)
+
 
 func mark_visited() -> void:
 	visited_by_player = true
 	set_state(CellState.VISITED)
 
+
 func is_visited_by_player() -> bool:
 	return visited_by_player
 
-func place_card(card: Control) -> bool:
+
+func place_card(card: Control, context: Dictionary = {}) -> bool:
 	if GameState == null or !GameState.test_mode:
 		print("放置信号发出")
-	var context: Dictionary = {
+	var signal_context: Dictionary = {
 		"accepted": false,
 	}
-	BattleEventBus.emit_signal("place_card_requested", card, self, context)
-	return bool(context.get("accepted", false))
+	if context != null and !context.is_empty():
+		for key in context.keys():
+			signal_context[key] = context[key]
+	BattleEventBus.emit_signal("place_card_requested", card, self, signal_context)
+	return bool(signal_context.get("accepted", false))
+
 
 func remove_unit() -> UnitCard:
 	if occupant_slot.get_child_count() == 0:
@@ -76,16 +85,21 @@ func remove_unit() -> UnitCard:
 		occupant_slot.remove_child(unit)
 	return unit
 
+
 func get_pos() -> Vector2i:
 	if has_meta("grid_x") and has_meta("grid_y"):
 		return Vector2i(int(get_meta("grid_x")), int(get_meta("grid_y")))
 	return Vector2i(-1, -1)
 
+
 func set_clickable(enabled: bool) -> void:
 	if input_button == null:
 		return
 	input_button.disabled = !enabled
-	input_button.mouse_filter = Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_IGNORE
+	input_button.mouse_filter = (
+		Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_IGNORE
+	)
+
 
 func spawn_unit(display_name: String, n: int, e: int, s: int, w: int, is_enemy: bool) -> bool:
 	if occupant_slot.get_child_count() > 0:
@@ -103,6 +117,7 @@ func spawn_unit(display_name: String, n: int, e: int, s: int, w: int, is_enemy: 
 	unit.set_card_data(display_name, n, e, s, w, is_enemy)
 	return true
 
+
 func spawn_unit_numbers(display_name: String, numbers: DirectionNumbers, is_enemy: bool) -> bool:
 	if GameState == null or !GameState.test_mode:
 		print("触发")
@@ -114,6 +129,7 @@ func spawn_unit_numbers(display_name: String, numbers: DirectionNumbers, is_enem
 		numbers.get_value("w"),
 		is_enemy
 	)
+
 
 func place_existing_unit(unit: UnitCard, defer_fit: bool = true) -> bool:
 	if occupant_slot.get_child_count() > 0:
@@ -129,13 +145,16 @@ func place_existing_unit(unit: UnitCard, defer_fit: bool = true) -> bool:
 	_ensure_unit_z(unit)
 	return true
 
+
 func get_unit() -> Control:
 	if occupant_slot.get_child_count() == 0:
 		return null
 	return occupant_slot.get_child(0) as Control
 
+
 func is_occupied() -> bool:
 	return occupant_slot.get_child_count() > 0
+
 
 func set_highlight(active: bool, color: Color = highlight_color) -> void:
 	if use_style_highlight:
@@ -165,11 +184,13 @@ func set_highlight(active: bool, color: Color = highlight_color) -> void:
 	if is_instance_valid(highlight):
 		highlight.visible = false
 
+
 func set_base_texture(is_even: bool) -> void:
 	var tex: Texture2D = base_texture_even if is_even else base_texture_odd
 	if tex == null:
 		tex = base_texture_even
 	base_texture_rect.texture = tex
+
 
 func _fit_unit_to_slot(unit: Control) -> void:
 	var slot_size: Vector2 = occupant_slot.size
@@ -187,10 +208,12 @@ func _fit_unit_to_slot(unit: Control) -> void:
 	unit.scale = Vector2.ONE
 	unit.position = (slot_size - base_size) * 0.5
 
+
 func _ensure_unit_z(unit: CanvasItem) -> void:
 	unit.z_as_relative = true
 	if unit.z_index < unit_z_index:
 		unit.z_index = unit_z_index
+
 
 func _set_state_internal(new_state: CellState) -> void:
 	if !is_instance_valid(fog_layer):
@@ -203,8 +226,10 @@ func _set_state_internal(new_state: CellState) -> void:
 		CellState.VISITED:
 			fog_layer.color = color_visited
 
+
 func _on_input_pressed() -> void:
 	BattleEventBus.emit_signal("cell_pressed", self, {})
+
 
 func set_level_number(level_index: int, unlocked: bool) -> void:
 	if level_number_rect == null:

@@ -29,6 +29,9 @@ signal available_cells_requested(cells: Array, context: Dictionary)
 signal clear_available_cells_requested(context: Dictionary)
 signal unit_hover_started(context: Dictionary)
 signal unit_hover_ended
+signal unit_selection_started(unit: Node, context: Dictionary)
+signal card_hover_started(context: Dictionary)
+signal card_hover_ended(context: Dictionary)
 signal request_scene(scene_key: String, payload: Dictionary)
 signal battle_victory(context: Dictionary)
 signal battle_defeated(context: Dictionary)
@@ -37,7 +40,6 @@ signal unit_portrait_changed(unit: Node, texture: Texture2D)
 
 func _ready() -> void:
 	add_to_group("battle_event_bus")
-	pass
 
 
 func go(scene_key: String, payload: Dictionary = {}) -> void:

@@ -5,6 +5,8 @@ signal died(unit: Node, killer: Node, dir: int)
 signal values_changed(unit: Node)
 
 const EffectRunnerScript = preload("res://domain/combat/effects/effect_runner.gd")
+const BOMB_DEATH_BEHAVIOR := "bomb_cross_line"
+const BOMB_EXPLOSION_DAMAGE := 10
 
 @export_group("Visual")
 @export var player_color: Color = Color(0.2, 0.45, 1.0, 0.35)
@@ -201,7 +203,7 @@ func take_damage(dir: int, attacker: Node, value: int) -> Dictionary:
 				"destroyed": false,
 				"transformed": true,
 			}
-		die(attacker, dir)
+		kill_with_death_behavior(attacker, dir)
 		return {
 			"def_before": def_before,
 			"def_after": def_before,
@@ -218,6 +220,63 @@ func take_damage(dir: int, attacker: Node, value: int) -> Dictionary:
 		"attacker": attacker,
 		"destroyed": false,
 	}
+
+
+func add_stats_clamped(amount: int, min_value: int = 0) -> void:
+	var next_n: int = max(min_value, value_n + amount)
+	var next_e: int = max(min_value, value_e + amount)
+	var next_s: int = max(min_value, value_s + amount)
+	var next_w: int = max(min_value, value_w + amount)
+	_suppress_values_changed = true
+	_apply_dir_value(Dir.N, next_n)
+	_apply_dir_value(Dir.E, next_e)
+	_apply_dir_value(Dir.S, next_s)
+	_apply_dir_value(Dir.W, next_w)
+	_suppress_values_changed = false
+	emit_signal("values_changed", self)
+
+
+func kill_with_death_behavior(killer: Node, dir: int) -> void:
+	if _dead:
+		return
+	if death_behavior == BOMB_DEATH_BEHAVIOR and !death_used:
+		death_used = true
+		_bomb_explode_cross_line()
+	die(killer, dir)
+
+
+func _bomb_explode_cross_line() -> void:
+	var origin: Cell = _get_parent_cell() as Cell
+	if origin == null:
+		return
+	for dir in range(4):
+		var current: Cell = origin
+		while true:
+			var neighbors_context: Dictionary = {
+				"neighbors": [],
+			}
+			BattleEventBus.emit_signal("cell_neighbors_requested", current, neighbors_context)
+			var neighbors: Array = neighbors_context.get("neighbors", [])
+			if dir < 0 or dir >= neighbors.size():
+				break
+			var next_cell: Cell = neighbors[dir] as Cell
+			if next_cell == null:
+				break
+			var target: UnitCard = next_cell.get_unit() as UnitCard
+			if target != null and is_instance_valid(target):
+				target.take_damage(DirUtils.opposite_dir(dir), self, BOMB_EXPLOSION_DAMAGE)
+				var damage_context: Dictionary = {
+					"explosion": true,
+					"attack_initiator": self,
+					"damage_role": "primary",
+					"is_counter": false,
+					"ranged": true,
+				}
+				BattleEventBus.emit_signal(
+					"damage_applied", self, target, dir, BOMB_EXPLOSION_DAMAGE, damage_context
+				)
+				break
+			current = next_cell
 
 
 func attack(dir: int, advantage: bool = false) -> bool:
@@ -578,6 +637,7 @@ func _on_mouse_entered() -> void:
 		"global_rect": get_global_rect(),
 		"name": display_name,
 		"desc": description,
+		"unit_node": self,
 	}
 	BattleEventBus.emit_signal("unit_hover_started", context)
 
@@ -606,6 +666,7 @@ func _begin_select() -> void:
 	if _selecting:
 		return
 	_selecting = true
+	BattleEventBus.emit_signal("unit_selection_started", self, {})
 	SoundManager.request_loop_sfx("UnitSelecting", _select_sfx_requester, true)
 	_hover_active = true
 	_neighbor_cells = _get_available_neighbor_cells()

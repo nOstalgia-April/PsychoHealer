@@ -10,7 +10,7 @@ var resume_reward_offer: Array[String] = []
 
 @onready var title_label: Label = get_node_or_null("%TitleLabel") as Label
 @onready var node_list: VBoxContainer = get_node_or_null("%NodeList") as VBoxContainer
-@onready var reward_panel: RewardPanel = get_node_or_null("%RewardPanel") as RewardPanel
+@onready var reward_panel: Control = get_node_or_null("%RewardPanel") as Control
 @onready var campfire_shell: Panel = get_node_or_null("%CampfireShell") as Panel
 @onready var campfire_hint: Label = get_node_or_null("%CampfireHint") as Label
 @onready var deck_review_hud: DeckReviewHud = get_node_or_null("%DeckReviewHud") as DeckReviewHud
@@ -77,11 +77,11 @@ func _open_pending_shell_if_needed() -> void:
 func _show_shell(shell_type: String) -> void:
 	if reward_panel != null:
 		if shell_type == "reward":
-			reward_panel.open_with_context(
+			_reward_panel_open_with_context(
 				RunManager.build_cards, reward_rng, _consume_resume_reward_offer()
 			)
 		else:
-			reward_panel.close_panel()
+			_reward_panel_close_panel()
 	if campfire_shell != null:
 		campfire_shell.visible = shell_type == "campfire"
 
@@ -96,8 +96,8 @@ func _on_reward_panel_card_selected(card_key: String) -> void:
 		return
 	var offer_keys: Array[String] = []
 	if reward_panel != null:
-		offer_keys = reward_panel.get_offered_keys()
-		reward_panel.close_panel()
+		offer_keys = _reward_panel_get_offered_keys()
+		_reward_panel_close_panel()
 	(
 		BattleEventBus
 		. go(
@@ -119,7 +119,7 @@ func _on_reward_panel_skipped() -> void:
 func _finish_reward_shell() -> void:
 	RunManager.go_to_next_node()
 	if reward_panel != null:
-		reward_panel.close_panel()
+		_reward_panel_close_panel()
 	_refresh_nodes()
 	_refresh_deck_hud()
 
@@ -191,15 +191,18 @@ func _resolve_ui_refs() -> void:
 	deck_review_hud = (
 		_resolve_cached_node(deck_review_hud, "%DeckReviewHud", "DeckReviewHud") as DeckReviewHud
 	)
-	reward_panel = (
-		_resolve_cached_node(reward_panel, "%RewardPanel", "RewardPanel") as RewardPanel
-	)
+	reward_panel = (_resolve_cached_node(reward_panel, "%RewardPanel", "RewardPanel") as Control)
 	if reward_panel == null:
-		reward_panel = RewardPanelScene.instantiate() as RewardPanel
+		reward_panel = RewardPanelScene.instantiate() as Control
+		if reward_panel == null:
+			push_error("RunMap: failed to instantiate RewardPanelScene")
+			return
 		reward_panel.name = "RewardPanel"
 		reward_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
 		add_child(reward_panel)
 		move_child(reward_panel, 0)
+	if reward_panel != null and !reward_panel.has_method("open_with_context"):
+		push_warning("RunMap: RewardPanel node exists but reward_panel.gd API is missing.")
 
 
 func _connect_reward_panel_signals() -> void:
@@ -215,6 +218,30 @@ func _connect_reward_panel_signals() -> void:
 		and !reward_panel.is_connected("skipped", _on_reward_panel_skipped)
 	):
 		reward_panel.connect("skipped", _on_reward_panel_skipped)
+
+
+func _reward_panel_open_with_context(
+	build_cards: Array[String], rng: RandomNumberGenerator, external_offer_keys: Array[String]
+) -> void:
+	if reward_panel != null and reward_panel.has_method("open_with_context"):
+		reward_panel.call("open_with_context", build_cards, rng, external_offer_keys)
+
+
+func _reward_panel_close_panel() -> void:
+	if reward_panel != null and reward_panel.has_method("close_panel"):
+		reward_panel.call("close_panel")
+
+
+func _reward_panel_get_offered_keys() -> Array[String]:
+	if reward_panel != null and reward_panel.has_method("get_offered_keys"):
+		var raw_keys: Variant = reward_panel.call("get_offered_keys")
+		if raw_keys is Array:
+			var keys: Array[String] = []
+			var raw_array: Array = raw_keys
+			for key in raw_array:
+				keys.append(str(key))
+			return keys
+	return []
 
 
 func _refresh_deck_hud() -> void:

@@ -1,6 +1,9 @@
 extends Control
 class_name HandView
 
+const CARD_SCENE_PATH := "res://features/cards/card.tscn"
+const SKILL_CARD_SCENE_PATH := "res://features/cards/skill_card.tscn"
+
 @export_group("Setup")
 @export var card_scene: PackedScene
 @export var skill_card_scene: PackedScene
@@ -48,10 +51,11 @@ func _ready() -> void:
 		_base_hand_scale = hand_root.scale
 	_apply_hand_scale()
 	BattleEventBus.resource_changed.connect(_on_resource_changed)
+	_ensure_scenes_loaded()
 	if card_scene == null:
-		card_scene = load("res://features/cards/card.tscn") as PackedScene
+		push_error("HandView: failed to load card scene: %s" % CARD_SCENE_PATH)
 	if skill_card_scene == null:
-		skill_card_scene = load("res://features/cards/skill_card.tscn") as PackedScene
+		push_warning("HandView: skill card scene is unavailable, will fallback to card scene.")
 	for i in range(initial_card_count):
 		add_card()
 
@@ -83,7 +87,14 @@ func _sanitize_anchors() -> void:
 
 
 func add_card() -> Card:
+	_ensure_card_scene()
+	if card_scene == null:
+		push_error("HandView.add_card: card_scene is null")
+		return null
 	var card: Card = card_scene.instantiate() as Card
+	if card == null:
+		push_error("HandView.add_card: instantiate card_scene failed")
+		return null
 	card_container.add_child(card)
 	_setup_card(card)
 	cards.append(card)
@@ -92,15 +103,43 @@ func add_card() -> Card:
 
 
 func add_card_by_kind(card_kind: String) -> Card:
-	var scene: PackedScene = card_scene
-	if card_kind == "skill" and skill_card_scene != null:
-		scene = skill_card_scene
+	var scene: PackedScene = _resolve_scene_for_kind(card_kind)
+	if scene == null:
+		push_error("HandView.add_card_by_kind: scene is null for kind=%s" % card_kind)
+		return null
 	var card: Card = scene.instantiate() as Card
+	if card == null:
+		push_error("HandView.add_card_by_kind: instantiate failed for kind=%s" % card_kind)
+		return null
 	card_container.add_child(card)
 	_setup_card(card)
 	cards.append(card)
 	_refresh_z()
 	return card
+
+
+func _resolve_scene_for_kind(card_kind: String) -> PackedScene:
+	if card_kind == "skill":
+		_ensure_skill_scene()
+		if skill_card_scene != null:
+			return skill_card_scene
+	_ensure_card_scene()
+	return card_scene
+
+
+func _ensure_scenes_loaded() -> void:
+	_ensure_card_scene()
+	_ensure_skill_scene()
+
+
+func _ensure_card_scene() -> void:
+	if card_scene == null:
+		card_scene = load(CARD_SCENE_PATH) as PackedScene
+
+
+func _ensure_skill_scene() -> void:
+	if skill_card_scene == null:
+		skill_card_scene = load(SKILL_CARD_SCENE_PATH) as PackedScene
 
 
 func remove_card(card: Control) -> void:
@@ -129,6 +168,8 @@ func _setup_card(card: Card) -> void:
 	card.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	card.z_as_relative = true
 	var btn: Button = card.get_node_or_null("Button") as Button
+	if btn == null:
+		btn = card.get_node_or_null("FaceRoot/Button") as Button
 	if btn != null:
 		btn.mouse_entered.connect(_on_card_hover.bind(card))
 		btn.mouse_exited.connect(_on_card_unhover.bind(card))
@@ -224,9 +265,10 @@ func _resolve_hover_index() -> int:
 func _apply_drag_out_layout(card: Control, delta: float, count: int) -> bool:
 	if card != dragging_card or _dragging_inside_hand:
 		return false
-	var base_size: Vector2 = card.custom_minimum_size
-	if base_size.x <= 0.0 or base_size.y <= 0.0:
-		base_size = card.size
+	var card_node: Card = card as Card
+	var base_size: Vector2 = (
+		card_node.get_face_size() if card_node != null else card.custom_minimum_size
+	)
 	if base_size.x <= 0.0 or base_size.y <= 0.0:
 		base_size = Vector2.ONE
 	var target_scale := Vector2(drag_out_size.x / base_size.x, drag_out_size.y / base_size.y)
@@ -255,7 +297,9 @@ func _compute_target_layout(
 		- float(layout.get("effective_curve_height", 0.0)) * (1.0 - curve_t * curve_t)
 	)
 	var is_hovered: bool = hovered_index >= 0 and index == hovered_index
-	var target_pos := Vector2(x, y) - card.pivot_offset
+	var card_node: Card = card as Card
+	var pivot: Vector2 = card_node.get_face_pivot() if card_node != null else card.pivot_offset
+	var target_pos := Vector2(x, y) - pivot
 	var target_scale := Vector2.ONE
 	var target_rot := rot
 	var target_z := index
@@ -330,6 +374,9 @@ func end_drag(card: Card, allow_hover: bool = true) -> void:
 
 
 func _is_mouse_over_card(card: Control) -> bool:
+	var card_node: Card = card as Card
+	if card_node != null:
+		return card_node.get_face_rect_global().has_point(get_viewport().get_mouse_position())
 	return card.get_global_rect().has_point(get_viewport().get_mouse_position())
 
 

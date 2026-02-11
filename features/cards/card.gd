@@ -3,6 +3,11 @@ class_name Card
 
 enum cardState { following, dragging }
 const DEFAULT_CARD_ART: Texture2D = preload("res://assets/cards/players/4b1.png")
+const KeywordRepoScript = preload("res://domain/data/keyword_repo.gd")
+const KEYWORD_OUTLINE_COLOR := "#FFFFFF"
+const KEYWORD_OUTLINE_SIZE := 3
+
+@export var face_root: Control
 
 var velocity: Vector2 = Vector2.ZERO
 var damping: float = 0.45
@@ -16,16 +21,16 @@ var stiffness: float = 500.0
 var cardCurrentState: cardState = cardState.following
 var follow_target: CanvasItem = null
 
-@onready var desc_panel: Panel = $DescPanel
-@onready var desc_label: Label = $DescPanel/DescLabel
-@onready var name_label: Label = $Control/name
-@onready var item_img: TextureRect = $Control/itemImg
-@onready var dir_n: Control = $DirNums/N
-@onready var dir_e: Control = $DirNums/E
-@onready var dir_s: Control = $DirNums/S
-@onready var dir_w: Control = $DirNums/W
+@onready var desc_panel: CenterContainer = $FaceRoot/DescPanel
+@onready var desc_label: RichTextLabel = $FaceRoot/DescPanel/DescLabel
+@onready var name_label: Label = $FaceRoot/Control/name
+@onready var item_img: TextureRect = $FaceRoot/Control/itemImg
+@onready var dir_n: Control = $FaceRoot/DirNums/N
+@onready var dir_e: Control = $FaceRoot/DirNums/E
+@onready var dir_s: Control = $FaceRoot/DirNums/S
+@onready var dir_w: Control = $FaceRoot/DirNums/W
 
-var _base_width: float = 0.0
+var _face_base_width: float = 0.0
 var _hovered_visual: bool = false
 var _scale_from_center: bool = false
 var _dir_layouts: Dictionary = {}
@@ -45,7 +50,8 @@ var _ui_ready: bool = false
 
 
 func _ready() -> void:
-	_base_width = custom_minimum_size.x if custom_minimum_size.x > 0.0 else size.x
+	if face_root == null:
+		face_root = get_node_or_null("FaceRoot") as Control
 	_store_dir_layouts()
 	if is_instance_valid(desc_panel):
 		desc_panel.visible = false
@@ -54,7 +60,7 @@ func _ready() -> void:
 	_sync_layout()
 	_ui_ready = true
 	_apply_card_data_to_ui()
-	var btn: Button = get_node_or_null("Button") as Button
+	var btn: Button = get_node_or_null("FaceRoot/Button") as Button
 	if btn != null:
 		btn.mouse_entered.connect(_on_button_mouse_entered)
 		btn.mouse_exited.connect(_on_button_mouse_exited)
@@ -64,7 +70,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	match cardCurrentState:
 		cardState.dragging:
-			var global_rect: Rect2 = get_global_rect()
+			var global_rect: Rect2 = get_face_rect_global()
 			var center: Vector2 = global_rect.position + global_rect.size * 0.5
 			var offset: Vector2 = center - global_position
 			var target_position: Vector2 = get_global_mouse_position() - offset
@@ -127,7 +133,7 @@ func get_card_data() -> Dictionary:
 func set_desc_text(text: String) -> void:
 	card_desc_text = text
 	if _ui_ready:
-		desc_label.text = text
+		desc_label.text = _format_desc_bbcode(text)
 
 
 func set_art(texture: Texture2D, revealed: Texture2D = null) -> void:
@@ -150,7 +156,7 @@ func _apply_card_data_to_ui() -> void:
 	_set_dir_value(dir_e, card_numbers.get_value("e"))
 	_set_dir_value(dir_s, card_numbers.get_value("s"))
 	_set_dir_value(dir_w, card_numbers.get_value("w"))
-	desc_label.text = card_desc_text
+	desc_label.text = _format_desc_bbcode(card_desc_text)
 
 
 func rotate_direction_numbers(is_clockwise: bool, times: int = 1) -> void:
@@ -193,14 +199,14 @@ func _notification(what: int) -> void:
 
 
 func _sync_layout() -> void:
-	var width: float = _base_width if _base_width > 0.0 else size.x
-	var height: float = custom_minimum_size.y if custom_minimum_size.y > 0.0 else size.y
+	var face_size: Vector2 = get_face_size()
+	if _face_base_width <= 0.0 and face_size.x > 0.0:
+		_face_base_width = face_size.x
+	var width: float = _face_base_width if _face_base_width > 0.0 else face_size.x
+	var height: float = face_size.y
 	if width <= 0.0 or height <= 0.0:
 		return
-	if _scale_from_center:
-		pivot_offset = Vector2(width * 0.5, height * 0.5)
-	else:
-		pivot_offset = Vector2(width * 0.5, height)
+	pivot_offset = get_face_pivot()
 
 
 func set_scale_from_center(enabled: bool) -> void:
@@ -235,11 +241,82 @@ func _apply_art_for_hover() -> void:
 func _on_button_mouse_entered() -> void:
 	set_hover_visuals(true)
 	SoundManager.play_sfx("CardHover")
+	_emit_card_hover_started()
 
 
 func _on_button_mouse_exited() -> void:
 	if cardCurrentState != cardState.dragging:
 		set_hover_visuals(false)
+	_emit_card_hover_ended()
+
+
+func _exit_tree() -> void:
+	if _hovered_visual:
+		_emit_card_hover_ended()
+
+
+func _emit_card_hover_started() -> void:
+	if BattleEventBus == null:
+		return
+	BattleEventBus.emit_signal("card_hover_started", _build_hover_context())
+
+
+func _emit_card_hover_ended() -> void:
+	if BattleEventBus == null:
+		return
+	BattleEventBus.emit_signal("card_hover_ended", _build_hover_context())
+
+
+func _build_hover_context() -> Dictionary:
+	return {
+		"global_rect": get_face_rect_global(),
+		"display_name": card_display_name,
+		"desc": card_desc_text,
+		"card_key": card_key,
+		"card_node": self,
+	}
+
+
+func get_face_rect_global() -> Rect2:
+	if face_root == null or !is_instance_valid(face_root):
+		return get_global_rect()
+	return face_root.get_global_rect()
+
+
+func get_face_size() -> Vector2:
+	if face_root == null or !is_instance_valid(face_root):
+		return size
+	return face_root.size
+
+
+func get_face_pivot() -> Vector2:
+	var s: Vector2 = get_face_size()
+	if _scale_from_center:
+		return Vector2(s.x * 0.5, s.y * 0.5)
+	return Vector2(s.x * 0.5, s.y)
+
+
+func _format_desc_bbcode(raw: String) -> String:
+	var output: String = _escape_bbcode(str(raw))
+	var defs: Array[Dictionary] = KeywordRepoScript.extract_from_text(str(raw))
+	for def in defs:
+		var name: String = str(def.get("name", "")).strip_edges()
+		if name == "":
+			continue
+		var escaped_name: String = _escape_bbcode(name)
+		var highlighted: String = (
+			"[outline_size=%d][outline_color=%s]%s[/outline_color][/outline_size]"
+			% [KEYWORD_OUTLINE_SIZE, KEYWORD_OUTLINE_COLOR, escaped_name]
+		)
+		output = output.replace(escaped_name, highlighted)
+	return "[center]%s[/center]" % output
+
+
+func _escape_bbcode(text: String) -> String:
+	var out: String = str(text)
+	out = out.replace("[", "[lb]")
+	out = out.replace("]", "[rb]")
+	return out
 
 
 func _store_dir_layouts() -> void:
@@ -431,11 +508,15 @@ func _try_place_on_cell() -> bool:
 		if cell_control == null or !cell_control.is_visible_in_tree():
 			continue
 		if cell_control.get_global_rect().has_point(mouse_pos):
-			var placed: bool = cell_control.place_card(self)
+			var placed: bool = cell_control.place_card(self, _build_place_context())
 			if placed:
 				_remove_from_hand()
 				return true
 	return false
+
+
+func _build_place_context() -> Dictionary:
+	return {}
 
 
 func _get_hand_view() -> HandView:
@@ -464,6 +545,8 @@ func _set_other_cards_mouse_filter(ignore: bool) -> void:
 		if other == null or other == self:
 			continue
 		var btn: Button = other.get_node_or_null("Button") as Button
+		if btn == null:
+			btn = other.get_node_or_null("FaceRoot/Button") as Button
 		if btn == null:
 			continue
 		if ignore:

@@ -97,6 +97,14 @@ func _draw_turn(is_first_turn: bool) -> void:
 			if data == null:
 				continue
 			var card := hand_view.add_card_by_kind(data.card_kind)
+			if card == null:
+				push_error(
+					(
+						"RunBattleController: failed to create card view for key=%s kind=%s"
+						% [str(card_key), str(data.card_kind)]
+					)
+				)
+				continue
 			_apply_card_data(card, data)
 	_update_info_label()
 

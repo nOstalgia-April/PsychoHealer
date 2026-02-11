@@ -343,6 +343,8 @@ func _configure_preview_card(card: Card) -> void:
 	card.set_process(false)
 	card.call_deferred("set_hover_visuals", card is SkillCard, PREVIEW_BASE_SCALE)
 	var button: Button = card.get_node_or_null("Button") as Button
+	if button == null:
+		button = card.get_node_or_null("FaceRoot/Button") as Button
 	if button != null:
 		button.disabled = true
 		button.mouse_filter = Control.MOUSE_FILTER_IGNORE

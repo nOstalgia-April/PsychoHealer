@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cc64bouk7vj1"]
+
+[ext_resource type="Script" uid="uid://csaeqjop37anj" path="res://features/battle/overlay/unit_hover_card_overlay.gd" id="1_overlay"]
+
+[node name="UnitHoverCardOverlay" type="CanvasLayer" unique_id=1099137981]
+layer = 5100
+script = ExtResource("1_overlay")
+card_shadow_outward_px = 6.0
+card_shadow_down_px = 12.0
+
+[node name="OverlayRoot" type="Control" parent="." unique_id=452599684]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PreviewCluster" type="Control" parent="OverlayRoot" unique_id=910688813]
+visible = false
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="LeftStatusDock" type="Control" parent="OverlayRoot/PreviewCluster" unique_id=147328234]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="CardDock" type="Control" parent="OverlayRoot/PreviewCluster" unique_id=1225811217]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="RightStatusDock" type="Control" parent="OverlayRoot/PreviewCluster" unique_id=2034190357]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="KeywordDock" type="Control" parent="OverlayRoot/PreviewCluster" unique_id=1347472743]
+anchors_preset = 0
+mouse_filter = 2

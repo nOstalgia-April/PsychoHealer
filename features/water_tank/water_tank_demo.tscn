@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/water_tank/water_tank_demo.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bdq3c1ep85wt6" path="res://features/cards/card.tscn" id="2_card"]
+[ext_resource type="Shader" path="res://shaders/water_tank.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("3_shader")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tank"]
+bg_color = Color(0.04, 0.06, 0.09, 0.92)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.3, 0.55, 0.75, 0.35)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="WaterTankDemo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.05, 1)
+
+[node name="MainHBox" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = 64.0
+offset_right = -96.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="TankPanel" type="Panel" parent="MainHBox"]
+custom_minimum_size = Vector2(820, 720)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_tank")
+
+[node name="TankContent" type="Control" parent="MainHBox/TankPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = true
+
+[node name="CardCenter" type="CenterContainer" parent="MainHBox/TankPanel/TankContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AngryCard" parent="MainHBox/TankPanel/TankContent/CardCenter" instance=ExtResource("2_card")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="MainHBox/TankPanel/TankContent"]
+copy_mode = 2
+
+[node name="Water" type="ColorRect" parent="MainHBox/TankPanel/TankContent"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+material = SubResource("ShaderMaterial_water")
+z_index = 10
+
+[node name="RightVBox" type="VBoxContainer" parent="MainHBox"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="MainHBox/RightVBox"]
+layout_mode = 2
+text = "Water Level"
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="LevelSlider" type="VSlider" parent="MainHBox/RightVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 520)
+layout_mode = 2
+size_flags_vertical = 3
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.55
+
+[node name="PercentLabel" type="Label" parent="MainHBox/RightVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "55%"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 18

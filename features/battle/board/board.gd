@@ -152,7 +152,8 @@ func place_card_on_cell(card: Card, cell: Cell, context: Dictionary = {}) -> Uni
 	var display_name: String = card.card_display_name
 	var numbers: DirectionNumbers = card.get_direction_numbers()
 	var desc_text: String = card.card_desc_text
-	var placed: bool = cell.spawn_unit_numbers(display_name, numbers, false)
+	var spawn_is_enemy: bool = bool(context.get("spawn_is_enemy", false))
+	var placed: bool = cell.spawn_unit_numbers(display_name, numbers, spawn_is_enemy)
 	if !placed:
 		return null
 	var unit: UnitCard = cell.get_unit() as UnitCard

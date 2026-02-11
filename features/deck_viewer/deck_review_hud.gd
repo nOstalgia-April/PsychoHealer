@@ -109,6 +109,8 @@ func close_hud() -> void:
 	if overlay != null:
 		overlay.visible = false
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if BattleEventBus != null:
+		BattleEventBus.emit_signal("card_hover_ended", {"card_key": ""})
 
 
 func _on_deck_button_pressed() -> void:
@@ -211,14 +213,14 @@ func _create_preview_slot(card_key: String) -> Control:
 
 
 func _compute_preview_slot_size(card: Card) -> Vector2:
-	var base_size := card.custom_minimum_size
+	var base_size := card.get_face_size()
 	if base_size.x <= 0.0 or base_size.y <= 0.0:
 		base_size = PREVIEW_SLOT_FALLBACK_SIZE
-	return Vector2(base_size.x * PREVIEW_BASE_SCALE.x, base_size.y * PREVIEW_BASE_SCALE.y)
+	return Vector2(base_size.x * PREVIEW_HOVER_SCALE.x, base_size.y * PREVIEW_HOVER_SCALE.y)
 
 
 func _place_card_at_slot_bottom_center(card: Card) -> void:
-	var base_size := card.custom_minimum_size
+	var base_size := card.get_face_size()
 	if base_size.x <= 0.0 or base_size.y <= 0.0:
 		base_size = PREVIEW_SLOT_FALLBACK_SIZE
 	card.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
@@ -266,8 +268,10 @@ func _configure_preview_card(card: Card) -> void:
 	card.scale = PREVIEW_BASE_SCALE
 	card.z_index = 0
 	card.set_process(false)
-	card.call_deferred("set_hover_visuals", card is SkillCard, PREVIEW_BASE_SCALE)
+	card.call_deferred("set_hover_visuals", false, PREVIEW_BASE_SCALE)
 	var button: Button = card.get_node_or_null("Button") as Button
+	if button == null:
+		button = card.get_node_or_null("FaceRoot/Button") as Button
 	if button == null:
 		return
 	button.disabled = true
@@ -288,6 +292,20 @@ func _on_preview_slot_mouse_entered(slot: Control) -> void:
 	slot.z_index = PREVIEW_HOVER_Z
 	card.z_index = PREVIEW_HOVER_Z
 	card.set_hover_visuals(true, PREVIEW_HOVER_SCALE)
+	if BattleEventBus != null:
+		(
+			BattleEventBus
+			. emit_signal(
+				"card_hover_started",
+				{
+					"global_rect": card.get_face_rect_global(),
+					"display_name": card.card_display_name,
+					"desc": card.card_desc_text,
+					"card_key": card.card_key,
+					"card_node": card,
+				}
+			)
+		)
 
 
 func _on_preview_slot_mouse_exited(slot: Control) -> void:
@@ -300,7 +318,21 @@ func _on_preview_slot_mouse_exited(slot: Control) -> void:
 		return
 	slot.z_index = 0
 	card.z_index = 0
-	card.set_hover_visuals(card is SkillCard, PREVIEW_BASE_SCALE)
+	card.set_hover_visuals(false, PREVIEW_BASE_SCALE)
+	if BattleEventBus != null:
+		(
+			BattleEventBus
+			. emit_signal(
+				"card_hover_ended",
+				{
+					"global_rect": card.get_face_rect_global(),
+					"display_name": card.card_display_name,
+					"desc": card.card_desc_text,
+					"card_key": card.card_key,
+					"card_node": card,
+				}
+			)
+		)
 
 
 func _arm_preview_cards_hover_state() -> void:
@@ -318,7 +350,7 @@ func _arm_preview_cards_hover_state() -> void:
 		if card == null or !is_instance_valid(card):
 			continue
 		card.z_index = 0
-		card.set_hover_visuals(card is SkillCard, PREVIEW_BASE_SCALE)
+		card.set_hover_visuals(false, PREVIEW_BASE_SCALE)
 
 
 func _resolve_ui_refs() -> void:

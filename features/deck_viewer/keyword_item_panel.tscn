@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bh0qhsdlq80wv"]
+
+[node name="KeywordItemPanel" type="PanelContainer" unique_id=312166133]
+offset_right = 240.0
+offset_bottom = 64.0
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=711247207]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Margin" unique_id=1201196792]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="NameLabel" type="Label" parent="Margin/VBoxContainer" unique_id=438857235]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 0.576471, 1)
+theme_override_font_sizes/font_size = 24
+text = "Keyword"
+autowrap_mode = 3
+
+[node name="DescLabel" type="RichTextLabel" parent="Margin/VBoxContainer" unique_id=1263338837]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 16
+text = "Description"
+fit_content = true
+scroll_active = false

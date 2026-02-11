@@ -2,4 +2,4 @@
 .godot/
 /android/
 *.exe
-*.log
+*.log                                   

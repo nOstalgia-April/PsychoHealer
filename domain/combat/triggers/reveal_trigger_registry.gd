@@ -4,6 +4,7 @@ class_name RevealTriggerRegistry
 const _TRIGGERS: Dictionary = {
 	"input": preload("res://domain/combat/triggers/reveal_trigger.gd"),
 	"on_place": preload("res://domain/combat/triggers/on_place_trigger.gd"),
+	"on_place_effect": preload("res://domain/combat/triggers/on_place_effect_trigger.gd"),
 	"none": preload("res://domain/combat/triggers/null_reveal_trigger.gd"),
 	"death": preload("res://domain/combat/triggers/death_trigger.gd"),
 	"turn_start": preload("res://domain/combat/triggers/turn_start_trigger.gd"),

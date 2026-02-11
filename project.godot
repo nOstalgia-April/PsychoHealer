@@ -23,6 +23,8 @@ buses/default_layout="res://default_bus_layout.tres"
 [autoload]
 
 BattleEventBus="*res://core/autoload/battle_event_bus.gd"
+KeywordOverlay="*res://features/deck_viewer/keyword_overlay.tscn"
+UnitHoverCardOverlay="*res://features/battle/overlay/unit_hover_card_overlay.tscn"
 RunManager="*res://domain/run/run_manager.gd"
 DeckManager="*res://domain/deck/deck_manager.gd"
 SoundManager="*res://core/autoload/sound_manager/sound_manager.tscn"

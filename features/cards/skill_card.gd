@@ -6,30 +6,47 @@ const EffectRunnerScript = preload("res://domain/combat/effects/effect_runner.gd
 
 func _ready() -> void:
 	super()
-	if has_node("DirNums"):
-		$DirNums.visible = false
+	var dir_nums: Control = get_node_or_null("FaceRoot/DirNums") as Control
+	if is_instance_valid(dir_nums):
+		dir_nums.visible = false
 	if is_instance_valid(desc_panel):
 		desc_panel.visible = true
 
 
 func set_card_data(display_name: String, _n: int, _e: int, _s: int, _w: int) -> void:
-	super.set_card_data(display_name, 0, 0, 0, 0)
+	super.set_card_data(display_name, _n, _e, _s, _w)
 
 
 func _try_place_on_cell() -> bool:
+	if _resolve_cast_type() != "placement":
+		return false
+	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
+	var cells: Array = get_tree().get_nodes_in_group("cells")
+	for cell in cells:
+		var cell_control: Cell = cell as Cell
+		if cell_control == null or !cell_control.is_visible_in_tree():
+			continue
+		if cell_control.get_global_rect().has_point(mouse_pos):
+			var placed: bool = cell_control.place_card(self, _build_place_context())
+			if placed:
+				_remove_from_hand()
+				return true
 	return false
 
 
 func _can_release_outside_hand() -> bool:
-	return true
+	return _resolve_cast_type() != "placement"
 
 
 func _on_release_outside_hand() -> bool:
 	var cast_type := _resolve_cast_type()
-	if cast_type == "placement":
-		_play_skill_error()
-		return false
 	return await _execute_cast(cast_type)
+
+
+func _build_place_context() -> Dictionary:
+	if str(card_key).strip_edges().to_lower() == "bomb":
+		return {"spawn_is_enemy": true}
+	return {}
 
 
 func set_hover_visuals(hovered: bool, visual_scale: Vector2 = Vector2.ZERO) -> void:
