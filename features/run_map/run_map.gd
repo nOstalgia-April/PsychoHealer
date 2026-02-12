@@ -2,6 +2,7 @@ extends Control
 
 const RewardPanelScene = preload("res://features/reward/reward_panel.tscn")
 const CardDataRepoScript = preload("res://domain/data/card_data_repo.gd")
+const ChestTypeEnumScript = preload("res://Data/chests/chest_type_enum.gd")
 const SLOT_CAPACITY := 20
 
 var reward_rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -19,6 +20,9 @@ var resume_reward_offer: Array[String] = []
 var campfire_upgrade_button: Button = get_node_or_null("CampfireShell/UpgradeButton") as Button
 @onready
 var campfire_remove_button: Button = get_node_or_null("CampfireShell/RemoveButton") as Button
+@onready var campfire_grow_button: Button = get_node_or_null("CampfireShell/GrowButton") as Button
+@onready
+var campfire_extend_button: Button = get_node_or_null("CampfireShell/ExtendButton") as Button
 @onready var campfire_leave_button: Button = get_node_or_null("CampfireShell/LeaveButton") as Button
 
 
@@ -44,7 +48,15 @@ func _refresh_nodes() -> void:
 	for node in RunManager.get_nodes():
 		var status := RunManager.get_node_status(node.node_id)
 		var btn := Button.new()
-		btn.text = "%s · %s · %s" % [node.node_id, _display_type(node.node_type), status]
+		btn.text = (
+			"%s · %s · Reward: %s · %s"
+			% [
+				node.node_id,
+				_display_type(node.node_type),
+				_format_expected_reward(int(node.expected_reward_type)),
+				status,
+			]
+		)
 		btn.disabled = status == "locked" or status == "completed"
 		_bind_button_sfx(btn)
 		btn.pressed.connect(func() -> void: _on_node_pressed(node.node_id))
@@ -78,7 +90,10 @@ func _show_shell(shell_type: String) -> void:
 	if reward_panel != null:
 		if shell_type == "reward":
 			_reward_panel_open_with_context(
-				RunManager.build_cards, reward_rng, _consume_resume_reward_offer()
+				RunManager.build_cards,
+				reward_rng,
+				_consume_resume_reward_offer(),
+				RunManager.get_current_reward_context()
 			)
 		else:
 			_reward_panel_close_panel()
@@ -92,7 +107,8 @@ func _on_reward_panel_card_selected(card_key: String) -> void:
 	var needed_slots := _compute_needed_slots(card_key)
 	if needed_slots <= 0:
 		RunManager.build_cards.append(card_key)
-		_finish_reward_shell()
+		_reward_panel_mark_card_reward_claimed()
+		_refresh_deck_hud()
 		return
 	var offer_keys: Array[String] = []
 	if reward_panel != null:
@@ -134,6 +150,16 @@ func _on_campfire_remove_pressed() -> void:
 		campfire_hint.text = "Remove placeholder (M1 shell)"
 
 
+func _on_campfire_grow_pressed() -> void:
+	if campfire_hint != null:
+		campfire_hint.text = "Grow placeholder (M1 shell)"
+
+
+func _on_campfire_extend_pressed() -> void:
+	if campfire_hint != null:
+		campfire_hint.text = "Extend placeholder (M1 shell)"
+
+
 func _on_campfire_leave_pressed() -> void:
 	RunManager.go_to_next_node()
 	if campfire_shell != null:
@@ -150,11 +176,15 @@ func _on_back_pressed() -> void:
 func _display_type(node_type: String) -> String:
 	var labels := {
 		"battle": "Battle",
-		"elite": "Elite",
-		"boss": "Boss",
 		"campfire": "Campfire",
 	}
 	return str(labels.get(node_type, node_type))
+
+
+func _format_expected_reward(type_id: int) -> String:
+	if !ChestTypeEnumScript.is_valid(type_id):
+		return "None"
+	return ChestTypeEnumScript.to_key(type_id)
 
 
 func _is_floor_completed() -> bool:
@@ -182,6 +212,14 @@ func _resolve_ui_refs() -> void:
 	)
 	campfire_remove_button = (
 		_resolve_cached_node(campfire_remove_button, "%RemoveButton", "CampfireShell/RemoveButton")
+		as Button
+	)
+	campfire_grow_button = (
+		_resolve_cached_node(campfire_grow_button, "%GrowButton", "CampfireShell/GrowButton")
+		as Button
+	)
+	campfire_extend_button = (
+		_resolve_cached_node(campfire_extend_button, "%ExtendButton", "CampfireShell/ExtendButton")
 		as Button
 	)
 	campfire_leave_button = (
@@ -221,10 +259,15 @@ func _connect_reward_panel_signals() -> void:
 
 
 func _reward_panel_open_with_context(
-	build_cards: Array[String], rng: RandomNumberGenerator, external_offer_keys: Array[String]
+	build_cards: Array[String],
+	rng: RandomNumberGenerator,
+	external_offer_keys: Array[String],
+	reward_context: Dictionary
 ) -> void:
 	if reward_panel != null and reward_panel.has_method("open_with_context"):
-		reward_panel.call("open_with_context", build_cards, rng, external_offer_keys)
+		reward_panel.call(
+			"open_with_context", build_cards, rng, external_offer_keys, reward_context
+		)
 
 
 func _reward_panel_close_panel() -> void:
@@ -242,6 +285,11 @@ func _reward_panel_get_offered_keys() -> Array[String]:
 				keys.append(str(key))
 			return keys
 	return []
+
+
+func _reward_panel_mark_card_reward_claimed() -> void:
+	if reward_panel != null and reward_panel.has_method("mark_card_reward_claimed"):
+		reward_panel.call("mark_card_reward_claimed")
 
 
 func _refresh_deck_hud() -> void:
@@ -312,6 +360,8 @@ func _bind_static_button_sfx() -> void:
 	_bind_button_sfx(back_button)
 	_bind_button_sfx(campfire_upgrade_button)
 	_bind_button_sfx(campfire_remove_button)
+	_bind_button_sfx(campfire_grow_button)
+	_bind_button_sfx(campfire_extend_button)
 	_bind_button_sfx(campfire_leave_button)
 
 

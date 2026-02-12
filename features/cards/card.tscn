@@ -23,7 +23,7 @@ offset_bottom = 40.0
 mouse_filter = 2
 theme_override_constants/separation = 0
 script = ExtResource("1_rjlel")
-face_root = NodePath("FaceRoot")
+dir_edge_outward_px = -15.0
 
 [node name="FaceRoot" type="Control" parent="." unique_id=244001001]
 custom_minimum_size = Vector2(210, 270)

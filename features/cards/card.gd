@@ -17,6 +17,7 @@ var stiffness: float = 500.0
 @export var dir_move_duration: float = 0.1
 @export var drag_follow_speed: float = 100
 @export_group("")
+@export var dir_edge_outward_px: float = 2.0
 
 var cardCurrentState: cardState = cardState.following
 var follow_target: CanvasItem = null
@@ -277,6 +278,14 @@ func _build_hover_context() -> Dictionary:
 	}
 
 
+func emit_preview_hover_started() -> void:
+	_emit_card_hover_started()
+
+
+func emit_preview_hover_ended() -> void:
+	_emit_card_hover_ended()
+
+
 func get_face_rect_global() -> Rect2:
 	if face_root == null or !is_instance_valid(face_root):
 		return get_global_rect()
@@ -383,6 +392,7 @@ func _get_node_size(node: Control) -> Vector2:
 
 func _edge_layout(node: Control, edge: int) -> Dictionary:
 	var sz: Vector2 = _get_node_size(node)
+	var outward: float = dir_edge_outward_px
 	var data: Dictionary = {
 		"grow_horizontal": node.grow_horizontal,
 		"grow_vertical": node.grow_vertical,
@@ -395,15 +405,15 @@ func _edge_layout(node: Control, edge: int) -> Dictionary:
 			data["anchor_bottom"] = 0.0
 			data["offset_left"] = -sz.x * 0.5
 			data["offset_right"] = sz.x * 0.5
-			data["offset_top"] = 0.0
-			data["offset_bottom"] = sz.y
+			data["offset_top"] = -sz.y * 0.5 - outward
+			data["offset_bottom"] = sz.y * 0.5 - outward
 		1:  # right center
 			data["anchor_left"] = 1.0
 			data["anchor_right"] = 1.0
 			data["anchor_top"] = 0.5
 			data["anchor_bottom"] = 0.5
-			data["offset_left"] = -sz.x
-			data["offset_right"] = 0.0
+			data["offset_left"] = -sz.x * 0.5 + outward
+			data["offset_right"] = sz.x * 0.5 + outward
 			data["offset_top"] = -sz.y * 0.5
 			data["offset_bottom"] = sz.y * 0.5
 		2:  # bottom center
@@ -413,15 +423,15 @@ func _edge_layout(node: Control, edge: int) -> Dictionary:
 			data["anchor_bottom"] = 1.0
 			data["offset_left"] = -sz.x * 0.5
 			data["offset_right"] = sz.x * 0.5
-			data["offset_top"] = -sz.y
-			data["offset_bottom"] = 0.0
+			data["offset_top"] = -sz.y * 0.5 + outward
+			data["offset_bottom"] = sz.y * 0.5 + outward
 		3:  # left center
 			data["anchor_left"] = 0.0
 			data["anchor_right"] = 0.0
 			data["anchor_top"] = 0.5
 			data["anchor_bottom"] = 0.5
-			data["offset_left"] = 0.0
-			data["offset_right"] = sz.x
+			data["offset_left"] = -sz.x * 0.5 - outward
+			data["offset_right"] = sz.x * 0.5 - outward
 			data["offset_top"] = -sz.y * 0.5
 			data["offset_bottom"] = sz.y * 0.5
 	return data

@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://dt38u35jxyfp4"]
+
+[ext_resource type="Script" uid="uid://dvasqatmckwfa" path="res://features/terrain_preview/template_room_browser.gd" id="1_script"]
+
+[node name="TemplateRoomBrowser" type="Control" unique_id=458424244]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+monster_count_min = 1
+
+[node name="RootMargin" type="MarginContainer" parent="." unique_id=1535759057]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Root" type="VBoxContainer" parent="RootMargin" unique_id=280993030]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TopBar" type="HBoxContainer" parent="RootMargin/Root" unique_id=406770997]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PrevButton" type="Button" parent="RootMargin/Root/TopBar" unique_id=993308718]
+custom_minimum_size = Vector2(80, 44)
+layout_mode = 2
+text = "← Prev"
+
+[node name="TitleLabel" type="Label" parent="RootMargin/Root/TopBar" unique_id=584040019]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "Floor Template Browser"
+horizontal_alignment = 1
+
+[node name="NextButton" type="Button" parent="RootMargin/Root/TopBar" unique_id=66392479]
+custom_minimum_size = Vector2(80, 44)
+layout_mode = 2
+text = "Next →"
+
+[node name="InfoBar" type="HBoxContainer" parent="RootMargin/Root" unique_id=760765807]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TemplatePathLabel" type="Label" parent="RootMargin/Root/InfoBar" unique_id=1430147780]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Template: -"
+clip_text = true
+
+[node name="IndexLabel" type="Label" parent="RootMargin/Root/InfoBar" unique_id=12346269]
+layout_mode = 2
+text = "0 / 0"
+
+[node name="RuleSummaryLabel" type="Label" parent="RootMargin/Root/InfoBar" unique_id=1274508256]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Rule: -"
+horizontal_alignment = 2
+
+[node name="WarningLabel" type="Label" parent="RootMargin/Root" unique_id=100712945]
+visible = false
+modulate = Color(1, 0.45, 0.45, 1)
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="BoardHost" type="CenterContainer" parent="RootMargin/Root" unique_id=1971122818]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BoardPanel" type="PanelContainer" parent="RootMargin/Root/BoardHost" unique_id=303815710]
+custom_minimum_size = Vector2(900, 640)
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="RootMargin/Root/BoardHost/BoardPanel" unique_id=14630230]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="LegendLabel" type="Label" parent="RootMargin/Root" unique_id=1763845468]
+layout_mode = 2
+text = "Legend: M=Monster(小怪) | O=Obstacle(石头1111) | Chest=<Type> | Disabled=灰色格"

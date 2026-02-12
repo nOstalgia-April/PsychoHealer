@@ -292,20 +292,7 @@ func _on_preview_slot_mouse_entered(slot: Control) -> void:
 	slot.z_index = PREVIEW_HOVER_Z
 	card.z_index = PREVIEW_HOVER_Z
 	card.set_hover_visuals(true, PREVIEW_HOVER_SCALE)
-	if BattleEventBus != null:
-		(
-			BattleEventBus
-			. emit_signal(
-				"card_hover_started",
-				{
-					"global_rect": card.get_face_rect_global(),
-					"display_name": card.card_display_name,
-					"desc": card.card_desc_text,
-					"card_key": card.card_key,
-					"card_node": card,
-				}
-			)
-		)
+	card.emit_preview_hover_started()
 
 
 func _on_preview_slot_mouse_exited(slot: Control) -> void:
@@ -319,20 +306,7 @@ func _on_preview_slot_mouse_exited(slot: Control) -> void:
 	slot.z_index = 0
 	card.z_index = 0
 	card.set_hover_visuals(false, PREVIEW_BASE_SCALE)
-	if BattleEventBus != null:
-		(
-			BattleEventBus
-			. emit_signal(
-				"card_hover_ended",
-				{
-					"global_rect": card.get_face_rect_global(),
-					"display_name": card.card_display_name,
-					"desc": card.card_desc_text,
-					"card_key": card.card_key,
-					"card_node": card,
-				}
-			)
-		)
+	card.emit_preview_hover_ended()
 
 
 func _arm_preview_cards_hover_state() -> void:

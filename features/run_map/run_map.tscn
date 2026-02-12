@@ -99,6 +99,22 @@ offset_right = 520.0
 offset_bottom = 340.0
 text = "Remove"
 
+[node name="GrowButton" type="Button" parent="CampfireShell" unique_id=180724019]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 350.0
+offset_right = 300.0
+offset_bottom = 410.0
+text = "Grow"
+
+[node name="ExtendButton" type="Button" parent="CampfireShell" unique_id=1769581631]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 350.0
+offset_right = 520.0
+offset_bottom = 410.0
+text = "Extend"
+
 [node name="LeaveButton" type="Button" parent="CampfireShell" unique_id=963522286]
 layout_mode = 0
 offset_left = 560.0
@@ -110,4 +126,6 @@ text = "Leave"
 [connection signal="pressed" from="BackButton" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="CampfireShell/UpgradeButton" to="." method="_on_campfire_upgrade_pressed"]
 [connection signal="pressed" from="CampfireShell/RemoveButton" to="." method="_on_campfire_remove_pressed"]
+[connection signal="pressed" from="CampfireShell/GrowButton" to="." method="_on_campfire_grow_pressed"]
+[connection signal="pressed" from="CampfireShell/ExtendButton" to="." method="_on_campfire_extend_pressed"]
 [connection signal="pressed" from="CampfireShell/LeaveButton" to="." method="_on_campfire_leave_pressed"]

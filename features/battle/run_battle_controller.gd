@@ -5,6 +5,7 @@ const EnemyDataRepoScript = preload("res://domain/data/enemy_data_repo.gd")
 const AttackOrMoveResolverScript = preload(
 	"res://domain/combat/resolvers/attack_or_move_resolver.gd"
 )
+const ChestTypeEnumScript = preload("res://Data/chests/chest_type_enum.gd")
 const DRAW_VIEW_TITLE := "抽牌堆"
 const DRAW_VIEW_SUMMARY := "抽牌堆"
 const DISCARD_VIEW_TITLE := "弃牌堆"
@@ -26,6 +27,7 @@ var active_pile_kind: String = ""
 var _bgm_token: int = 0
 var _is_bootstrapped: bool = false
 var _battle_finished: bool = false
+var _battle_unlocked_reward_types: Array[int] = []
 
 @onready var board: Board = get_node_or_null("%Board") as Board
 @onready var hand_view: HandView = get_node_or_null("%HandView") as HandView
@@ -53,6 +55,7 @@ func start_battle() -> void:
 	end_turn_clicks = 0
 	turn_index = 0
 	_battle_finished = false
+	_battle_unlocked_reward_types.clear()
 	_reset_turn_manager_state()
 	_close_pile_view()
 	_reset_board()
@@ -175,6 +178,7 @@ func _connect_unit_died_signal() -> void:
 
 
 func _on_unit_died(_unit: Node, _killer: Node, _dir: int, _context: Dictionary) -> void:
+	_collect_reward_from_dead_unit(_unit)
 	call_deferred("_check_enemy_clear_victory")
 
 
@@ -187,7 +191,7 @@ func _check_turn_limit_victory() -> bool:
 func _check_enemy_clear_victory() -> bool:
 	if _battle_finished or board == null:
 		return false
-	var enemies: Array[UnitCard] = board.find_units("enemy")
+	var enemies: Array[UnitCard] = board.find_units(Callable(self, "_is_required_enemy"))
 	if enemies.is_empty():
 		return _finish_battle("enemy_cleared")
 	return false
@@ -198,9 +202,36 @@ func _finish_battle(_reason: String) -> bool:
 		return false
 	_battle_finished = true
 	SoundManager.play_sfx("Victory")
+	if RunManager != null and RunManager.has_method("set_current_battle_reward_result"):
+		RunManager.set_current_battle_reward_result(_battle_unlocked_reward_types)
 	RunManager.complete_current_node()
 	BattleEventBus.go("run_map")
 	return true
+
+
+func _is_required_enemy(unit: UnitCard) -> bool:
+	if unit == null:
+		return false
+	if !unit.is_enemy:
+		return false
+	return bool(unit.get_meta("required_for_victory", true))
+
+
+func _collect_reward_from_dead_unit(unit_node: Node) -> void:
+	var unit: UnitCard = unit_node as UnitCard
+	if unit == null:
+		return
+	if (
+		int(unit.get_meta("spawn_kind", EnemySpawnData.SpawnKind.MONSTER))
+		!= EnemySpawnData.SpawnKind.CHEST
+	):
+		return
+	var reward_type: int = int(unit.get_meta("reward_type", -1))
+	if !ChestTypeEnumScript.is_valid(reward_type):
+		return
+	if _battle_unlocked_reward_types.has(reward_type):
+		return
+	_battle_unlocked_reward_types.append(reward_type)
 
 
 func _update_info_label() -> void:
@@ -340,7 +371,7 @@ func _resolve_cached_node(current: Node, unique_path: String, fallback_path: Str
 	return get_node_or_null(fallback_path)
 
 
-func _spawn_room_enemies(room: Resource) -> void:
+func _spawn_room_enemies(room: BattleRoomData) -> void:
 	if room == null or board == null or enemy_repo == null:
 		return
 	for spawn in room.enemy_spawns:
@@ -366,6 +397,9 @@ func _spawn_enemy_from_spawn(spawn: EnemySpawnData) -> void:
 			true
 		)
 	unit.turn_manager = board.turn_manager
+	unit.set_meta("spawn_kind", int(spawn.spawn_kind))
+	unit.set_meta("required_for_victory", bool(spawn.required_for_victory))
+	unit.set_meta("reward_type", int(spawn.reward_type))
 	_attach_small_monster_resolver(unit, enemy_data)
 	unit.set_reveal_trigger_id(unit.reveal_trigger_id)
 

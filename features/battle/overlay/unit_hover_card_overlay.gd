@@ -334,16 +334,34 @@ func _build_unit_signature(unit: UnitCard) -> String:
 func _apply_unit_to_preview_card(unit: UnitCard) -> void:
 	if _preview_card == null:
 		return
-	_preview_card.set_card_data(
-		str(unit.display_name),
-		unit.get_dir_value(UnitCard.Dir.N),
-		unit.get_dir_value(UnitCard.Dir.E),
-		unit.get_dir_value(UnitCard.Dir.S),
-		unit.get_dir_value(UnitCard.Dir.W)
-	)
+	var n_value := unit.get_dir_value(UnitCard.Dir.N)
+	var e_value := unit.get_dir_value(UnitCard.Dir.E)
+	var s_value := unit.get_dir_value(UnitCard.Dir.S)
+	var w_value := unit.get_dir_value(UnitCard.Dir.W)
+	_preview_card.set_card_data(str(unit.display_name), n_value, e_value, s_value, w_value)
 	_preview_card.set_desc_text(str(unit.description))
 	_preview_card.set_art(_resolve_unit_art_texture(unit), null)
-	_preview_card.set_hover_visuals(false, Vector2.ONE)
+	_preview_card.set_hover_visuals(true, Vector2.ONE)
+	_apply_preview_direction_visibility(n_value, e_value, s_value, w_value)
+
+
+func _apply_preview_direction_visibility(
+	n_value: int, e_value: int, s_value: int, w_value: int
+) -> void:
+	if _preview_card == null:
+		return
+	var n_node := _preview_card.get_node_or_null("FaceRoot/DirNums/N") as Control
+	var e_node := _preview_card.get_node_or_null("FaceRoot/DirNums/E") as Control
+	var s_node := _preview_card.get_node_or_null("FaceRoot/DirNums/S") as Control
+	var w_node := _preview_card.get_node_or_null("FaceRoot/DirNums/W") as Control
+	if n_node != null:
+		n_node.visible = n_value != 0
+	if e_node != null:
+		e_node.visible = e_value != 0
+	if s_node != null:
+		s_node.visible = s_value != 0
+	if w_node != null:
+		w_node.visible = w_value != 0
 
 
 func _resolve_unit_art_texture(unit: UnitCard) -> Texture2D:

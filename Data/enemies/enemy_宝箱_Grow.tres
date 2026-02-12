@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cards/enemy/shitou.png" id="1_card"]
+[ext_resource type="Texture2D" path="res://assets/cards/enemy/zy1.png" id="2_revealed"]
+[ext_resource type="Script" path="res://domain/data/enemy_data.gd" id="3_script"]
+
+[resource]
+script = ExtResource("3_script")
+enemy_key = "宝箱_Grow"
+display_name = "宝箱·成长"
+desc = "击败后可获得 Grow 奖励"
+n = 0
+e = 0
+s = 0
+w = 0
+card_art = ExtResource("1_card")
+card_art_revealed = ExtResource("2_revealed")

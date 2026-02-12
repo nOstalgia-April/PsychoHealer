@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://features/terrain_preview/template_room_browser.tscn" id="1_base"]
+
+[node name="Floor2TemplateBrowser" instance=ExtResource("1_base")]
+template_dir_path = "res://Data/levels/floor_2"
+browser_title = "Floor 2 Template Browser"
+monster_count_min = 2
+monster_count_max = 5
+chest_count_min = 0
+chest_count_max = 1
+obstacle_count_min = 0
+obstacle_count_max = 3

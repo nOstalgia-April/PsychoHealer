@@ -80,6 +80,8 @@ func open_with_context(
 func close_panel() -> void:
 	if overlay != null:
 		overlay.visible = false
+	if BattleEventBus != null:
+		BattleEventBus.emit_signal("card_hover_ended", {"card_key": ""})
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	incoming_card_key = ""
 	needed_slots = 0
@@ -214,6 +216,7 @@ func _on_deck_option_mouse_entered(wrapper: Button) -> void:
 		return
 	card.z_index = PREVIEW_HOVER_Z
 	card.set_hover_visuals(true, PREVIEW_HOVER_SCALE)
+	card.emit_preview_hover_started()
 	SoundManager.play_sfx("CardHover")
 
 
@@ -231,6 +234,7 @@ func _on_deck_option_mouse_exited(wrapper: Button) -> void:
 		return
 	card.z_index = 0
 	card.set_hover_visuals(card is SkillCard, PREVIEW_BASE_SCALE)
+	card.emit_preview_hover_ended()
 
 
 func _apply_entry_visual(entry_index: int) -> void:
@@ -341,6 +345,7 @@ func _configure_preview_card(card: Card) -> void:
 	card.scale = PREVIEW_BASE_SCALE
 	card.z_index = 0
 	card.set_process(false)
+	card.set_scale_from_center(true)
 	card.call_deferred("set_hover_visuals", card is SkillCard, PREVIEW_BASE_SCALE)
 	var button: Button = card.get_node_or_null("Button") as Button
 	if button == null:

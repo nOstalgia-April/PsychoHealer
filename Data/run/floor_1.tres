@@ -27,7 +27,7 @@ next_node_ids = Array[String](["n4"])
 [sub_resource type="Resource" id="Node_4"]
 script = ExtResource("2")
 node_id = "n4"
-node_type = "elite"
+node_type = "battle"
 next_node_ids = Array[String](["n5"])
 battle_room = ExtResource("3")
 
@@ -41,7 +41,7 @@ battle_room = ExtResource("3")
 [sub_resource type="Resource" id="Node_6"]
 script = ExtResource("2")
 node_id = "n6"
-node_type = "boss"
+node_type = "battle"
 next_node_ids = Array[String]([])
 battle_room = ExtResource("3")
 

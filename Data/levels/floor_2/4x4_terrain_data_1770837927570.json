@@ -1,0 +1,135 @@
+{
+  "width": 4,
+  "height": 4,
+  "terrainComplexityWeight": 0,
+  "cells": [
+    {
+      "x": 0,
+      "y": 0,
+      "enabled": true,
+      "hasMonster": false,
+      "hasObstacle": false,
+      "hasReward": true
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "enabled": false,
+      "hasMonster": false,
+      "hasObstacle": false,
+      "hasReward": false
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "enabled": true,
+      "hasMonster": false,
+      "hasObstacle": false,
+      "hasReward": true
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "enabled": false,
+      "hasMonster": false,
+      "hasObstacle": false,
+      "hasReward": false
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "enabled": true,
+      "hasMonster": true,
+      "hasObstacle": true,
+      "hasReward": false
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "enabled": true,
+      "hasMonster": false,
+      "hasObstacle": false,
+      "hasReward": false
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "enabled": true,
+      "hasMonster": true,
+      "hasObstacle": false,
+      "hasReward": false
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "enabled": true,
+      "hasMonster": false,
+      "hasObstacle": false,
+      "hasReward": true
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "enabled": true,
+      "hasMonster": true,
+      "hasObstacle": false,
+      "hasReward": true
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "enabled": true,
+      "hasMonster": false,
+      "hasObstacle": false,
+      "hasReward": false
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "enabled": true,
+      "hasMonster": true,
+      "hasObstacle": false,
+      "hasReward": false
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "enabled": false,
+      "hasMonster": false,
+      "hasObstacle": false,
+      "hasReward": false
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "enabled": false,
+      "hasMonster": false,
+      "hasObstacle": false,
+      "hasReward": false
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "enabled": false,
+      "hasMonster": false,
+      "hasObstacle": false,
+      "hasReward": false
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "enabled": true,
+      "hasMonster": true,
+      "hasObstacle": true,
+      "hasReward": false
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "enabled": true,
+      "hasMonster": false,
+      "hasObstacle": false,
+      "hasReward": true
+    }
+  ]
+}
